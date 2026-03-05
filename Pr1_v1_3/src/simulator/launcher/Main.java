@@ -216,6 +216,7 @@ public class Main {
 
 		con.run(time, deltaTime, simpleViewer, os);
 		
+		//si el usurio ha especificado un fichero de salida lo cerramos
 		if(os != System.out)
 			os.close();
 	}

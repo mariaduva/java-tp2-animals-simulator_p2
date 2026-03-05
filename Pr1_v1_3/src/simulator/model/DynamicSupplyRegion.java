@@ -24,12 +24,7 @@ public class DynamicSupplyRegion extends Region {
 			return 0.0;
 		}
 
-		int n = 0;
-		for (Animal animals : getAnimals()) {
-			if (animals.getDiet() == Diet.HERBIVORE) {
-				n++;
-			}
-		}
+		int n = (int) this.animalsRegion.stream().filter((animal)-> animal.getDiet()== Diet.HERBIVORE).count();
 
 		double rgFood = Math.min(this.food, 60.0 * Math.exp(-Math.max(0, n - 5.0) * 2.0) * dt);
 

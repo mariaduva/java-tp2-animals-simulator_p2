@@ -153,9 +153,8 @@ public class Sheep extends Animal {
 	private void updateNormal(double dt) {
 		moveToDest(dt);
 
-		if (this.dangerSource == null) {
+		if (this.dangerSource == null)
 			searchDanger();
-		}
 
 		if (this.dangerSource != null) {
 			setState(State.DANGER);
@@ -164,35 +163,13 @@ public class Sheep extends Animal {
 		}
 	}
 
-	private void moveToDest(double dt) {
-		if (this.pos.distanceTo(this.dest) < COLLISION_RANGE)
-			this.dest = new Vector2D(Utils.RAND.nextDouble() * this.regionMngr.getWidth(),
-					Utils.RAND.nextDouble() * this.regionMngr.getHeight());
-
-		move(this.speed * dt * Math.exp((this.energy - MAX_ENERGY) * HUNGER_DECAY_EXP_FACTOR));
-
-		this.age += dt;
+	@Override
+	protected void moveToDest(double dt) {
+		super.moveToDest(dt);
 		this.energy -= FOOD_DROP_RATE_SHEEP * dt;
 		this.desire += DESIRE_INCREASE_RATE_SHEEP * dt;
 
 		limitEnergyDesire();
-	}
-
-	private boolean outOfRange(Vector2D pos) {
-		return pos.getX() < 0 || pos.getX() >= this.regionMngr.getWidth() || pos.getY() < 0
-				|| pos.getY() >= this.regionMngr.getHeight();
-	}
-
-	private void searchMate() {
-		List<Animal> sheeps = this.regionMngr.getAnimalsInRange(this,
-				a -> a.getGeneticCode().equals(SHEEP_GENETIC_CODE) && a.getState() != State.DEAD);
-		this.mateTarget = this.mateStrategy.select(this, sheeps);
-	}
-
-	private void searchDanger() {
-		List<Animal> carvivores = this.regionMngr.getAnimalsInRange(this,
-				a -> a.getDiet() == Diet.CARNIVORE && a.getState() != State.DEAD);
-		this.dangerSource = this.dangerStrategy.select(this, carvivores);
 	}
 
 	@Override
@@ -219,6 +196,12 @@ public class Sheep extends Animal {
 	protected void setDeadStateAction() {
 		this.mateTarget = null;
 		this.dangerSource = null;
+	}
+	
+	private void searchDanger() {
+		List<Animal> carvivores = this.regionMngr.getAnimalsInRange(this,
+				a -> a.getDiet() == Diet.CARNIVORE);
+		this.dangerSource = this.dangerStrategy.select(this, carvivores);
 	}
 
 }

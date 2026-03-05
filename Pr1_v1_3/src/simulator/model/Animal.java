@@ -1,5 +1,7 @@
 package simulator.model;
 
+import java.util.List;
+
 import org.json.JSONObject;
 import simulator.misc.Utils;
 import simulator.misc.Vector2D;
@@ -84,7 +86,7 @@ public abstract class Animal implements Entity, AnimalInfo {
 	void init(AnimalMapView regMngr) {
 		this.regionMngr = regMngr;
 		if (this.pos == null)
-			this.pos = new Vector2D(Utils.RAND.nextDouble() * (regMngr.getWidth() - 1),
+			this.pos = new Vector2D(Utils.RAND.nextDouble(regMngr.getWidth() - 1),
 					Utils.RAND.nextDouble() * (regMngr.getHeight() - 1));
 		else
 			this.pos = adjustPos(this.pos.getX(), this.pos.getY(), regMngr.getWidth(), regMngr.getHeight());
@@ -232,5 +234,25 @@ public abstract class Animal implements Entity, AnimalInfo {
 		if (this.energy < 0.0) this.energy = 0.0;
 		if (this.desire > MAX_DESIRE) this.desire = MAX_DESIRE;
 		if (this.desire < 0.0) this.desire = 0.0;
+	}
+	
+	protected void moveToDest(double dt) {
+		if (this.pos.distanceTo(this.dest) < COLLISION_RANGE)
+			this.dest = new Vector2D(Utils.RAND.nextDouble() * this.regionMngr.getWidth(),
+					Utils.RAND.nextDouble() * this.regionMngr.getHeight());
+
+		move(this.speed * dt * Math.exp((this.energy - MAX_ENERGY) * HUNGER_DECAY_EXP_FACTOR));
+
+		this.age += dt;
+	}
+	
+	protected void searchMate() {		
+		List<Animal> mates = this.regionMngr.getAnimalsInRange(this, a-> a.getGeneticCode().equals(this.getGeneticCode()));
+		this.mateTarget = this.mateStrategy.select(this, mates);
+	}
+	
+	 protected boolean outOfRange(Vector2D pos) {
+		return pos.getX() < 0 || pos.getX() >= this.regionMngr.getWidth() || pos.getY() < 0
+				|| pos.getY() >= this.regionMngr.getHeight();
 	}
 }

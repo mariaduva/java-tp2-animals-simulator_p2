@@ -108,11 +108,15 @@ public class RegionManager implements AnimalMapView {
 		}
 	}
 
+	//devuelve los animales dentro del campo visual de a que cumplen el filtro,
+	//buscando solo en las regiones dentro del rango de visión.
 	@Override
 	public List<Animal> getAnimalsInRange(Animal a, Predicate<Animal> filter) {
 		List<Animal> result = new ArrayList<>();
 		double range = a.getSightRange();
 
+		//max y min para no salirnos del mapa
+		//restamos de la coordenada el rango y luego la dividimos por la altura para sacar el circulo de visión
 		int minRow = Math.max(0, (int) ((a.getPosition().getY() - range) / this.regionHeight));
 		int maxRow = Math.min(rows - 1, (int) ((a.getPosition().getY() + range) / this.regionHeight));
 		int minCol = Math.max(0, (int) ((a.getPosition().getX() - range) / this.regionWidth));

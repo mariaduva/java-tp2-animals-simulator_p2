@@ -43,7 +43,6 @@ public class Wolf extends Animal {
 	}
 
 	// UPDATE
-
 	@Override
 	public void update(double dt) {
 		if (this.state == State.DEAD)
@@ -88,7 +87,7 @@ public class Wolf extends Animal {
 
 	// ESTADOS
 	private void updateNormal(double dt) {
-		moveNormal(dt);
+		moveToDest(dt);
 
 		if (this.energy < FOOD_THRSHOLD_WOLF)
 			setState(State.HUNGER);
@@ -103,7 +102,7 @@ public class Wolf extends Animal {
 		}
 
 		if (this.huntTarget == null) {
-			moveNormal(dt);
+			moveToDest(dt);
 		} else {
 			this.dest = this.huntTarget.getPosition();
 			move(BOOST_FACTOR_WOLF * this.speed * dt * Math.exp((this.energy - MAX_ENERGY) * HUNGER_DECAY_EXP_FACTOR));
@@ -141,7 +140,7 @@ public class Wolf extends Animal {
 		}
 
 		if (this.mateTarget == null) {
-			moveNormal(dt);
+			moveToDest(dt);
 		}
 		else {
 			this.dest = this.mateTarget.getPosition();
@@ -174,7 +173,6 @@ public class Wolf extends Animal {
 	}
 
 	// ACCIONES DE ESTADO
-
 	@Override
 	protected void setNormalStateAction() {
 		this.huntTarget = null;
@@ -201,37 +199,19 @@ public class Wolf extends Animal {
 		this.huntTarget = null;
 		this.mateTarget = null;
 	}
-
-	// METODOS AUXIALIARES
-
-	private void moveNormal(double dt) {
-		if (this.pos.distanceTo(this.dest) < COLLISION_RANGE) {
-			this.dest = new Vector2D(Utils.RAND.nextDouble() * this.regionMngr.getWidth(),
-					Utils.RAND.nextDouble() * this.regionMngr.getHeight());
-		}
-		
-		move(this.speed * dt * Math.exp((this.energy - MAX_ENERGY) * HUNGER_DECAY_EXP_FACTOR));
-		
-		this.age += dt;
+	
+	@Override
+	protected void moveToDest(double dt) {
+		super.moveToDest(dt);
 		this.energy -= FOOD_DROP_RATE_WOLF * dt;
 		this.desire += DESIRE_INCREASE_RATE_WOLF * dt;
-
 		limitEnergyDesire();
 	}
-
+	
+	
+	// METODOS PROPIOS
 	private void searchPrey() {
-		List<Animal> herbivores = this.regionMngr.getAnimalsInRange(this, a -> a.getDiet() == Diet.HERBIVORE && a.getState() != State.DEAD);
+		List<Animal> herbivores = this.regionMngr.getAnimalsInRange(this, a -> a.getDiet() == Diet.HERBIVORE);
 		this.huntTarget = this.huntingStrategy.select(this, herbivores);
 	}
-
-	private void searchMate() {		
-		List<Animal> wolves= this.regionMngr.getAnimalsInRange(this, a-> a.getGeneticCode().equals(this.getGeneticCode()) && a != this && a.getState() !=State.DEAD);
-		this.mateTarget = this.mateStrategy.select(this, wolves);
-	}
-	
-	private boolean outOfRange(Vector2D pos) {
-		return pos.getX() < 0 || pos.getX() >= this.regionMngr.getWidth() || pos.getY() < 0
-				|| pos.getY() >= this.regionMngr.getHeight();
-	}
-
 }

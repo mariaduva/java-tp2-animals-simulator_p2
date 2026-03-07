@@ -39,5 +39,4 @@ public abstract class Region implements Entity, FoodSupplier, RegionInfo {
 
 		return js;
 	}
-
 }

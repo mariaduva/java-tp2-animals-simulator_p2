@@ -20,6 +20,13 @@ public class SheepBuilder extends Builder<Animal> {
 			throw new IllegalArgumentException("selectionFactory no puede ser nula");
 		this.selectionFactory = selectionFactory;
 	}
+	
+	@Override
+	protected void fillInData(JSONObject o) {
+	    o.put("speed", "speed of the sheep (optional)");
+	    o.put("sight_range", "sight range of the sheep (optional)");
+	    o.put("initial_energy", "initial energy (optional)");
+	}
 
 	@Override
 	protected Animal createInstance(JSONObject data) {

@@ -254,5 +254,5 @@ public abstract class Animal implements Entity, AnimalInfo {
 	 protected boolean outOfRange(Vector2D pos) {
 		return pos.getX() < 0 || pos.getX() >= this.regionMngr.getWidth() || pos.getY() < 0
 				|| pos.getY() >= this.regionMngr.getHeight();
-	}
+	}	 
 }

@@ -9,13 +9,15 @@ import org.json.JSONObject;
 
 import simulator.factories.Factory;
 
-public class Simulator implements JSONable {
+public class Simulator implements JSONable, Observable<EcoSysObserver> {
 
 	private Factory<Animal> animalsFactory;
 	private Factory<Region> regionsFactory;
 	private RegionManager rgnManager;
 	private List<Animal> listAnimals;
 	private double time;
+	
+	private List<EcoSysObserver> observers = new ArrayList<>();
 
 	public Simulator(int cols, int rows, int width, int height, Factory<Animal> animalsFactory,
 			Factory<Region> regionsFactory) {
@@ -47,6 +49,14 @@ public class Simulator implements JSONable {
 	public void setRegion(int row, int col, JSONObject rJson) {
 		Region r = regionsFactory.createInstance(rJson);
 		setRegion(row, col, r);
+		
+		notifyOnRegionSet(row, col, r);
+	}
+
+	private void notifyOnRegionSet(int row, int col, Region r) {
+		List<AnimalInfo> animals = new ArrayList<>(this.listAnimals);
+	    for (EcoSysObserver o : observers)
+	        o.onRegionSet(row, col, rgnManager, r);
 	}
 
 	private void addAnimal(Animal a) {
@@ -57,6 +67,15 @@ public class Simulator implements JSONable {
 	public void addAnimal(JSONObject aJson) {
 		Animal newAnimal = animalsFactory.createInstance(aJson);
 		addAnimal(newAnimal);
+		
+		notifyOnAddedAnimal(newAnimal);
+	}
+
+	private void notifyOnAddedAnimal(Animal newAnimal) {
+		List<AnimalInfo> animals = new ArrayList<>(this.listAnimals);
+	    for (EcoSysObserver o : observers)
+	        o.onAnimalAdded(this.time, this.rgnManager, animals, newAnimal);
+		
 	}
 
 	public MapInfo getMapInfo() {
@@ -101,6 +120,14 @@ public class Simulator implements JSONable {
 		for (Animal baby : babies) {
 			addAnimal(baby);
 		}
+		
+		notifyOnAdvance(dt);
+	}
+
+	private void notifyOnAdvance(double dt) {
+		List<AnimalInfo> animals = new ArrayList<>(this.listAnimals);
+	    for (EcoSysObserver o : observers)
+	        o.onAdvance(this.time, this.rgnManager, animals, dt);
 	}
 
 	public JSONObject asJSON() {
@@ -110,6 +137,34 @@ public class Simulator implements JSONable {
 		js.put("state", this.rgnManager.asJSON());
 
 		return js;
+	}
+	
+	public void reset(int cols, int rows, int width, int height) {
+		this.listAnimals.clear();
+		this.rgnManager = new RegionManager(cols, rows, width, height);
+		this.time = 0.0;
+		
+		notifyOnReset();
+	}
+
+	private void notifyOnReset() {
+		List<AnimalInfo> animals = new ArrayList<>(this.listAnimals);
+	    for (EcoSysObserver o : observers)
+	        o.onReset(this.time, this.rgnManager, animals);
+	}
+
+	@Override
+	public void addObserver(EcoSysObserver o) {
+		if (!observers.contains(o))
+	        observers.add(o);
+	    
+	    o.onRegister(this.time, this.rgnManager, new ArrayList<>(this.listAnimals));
+		
+	}
+
+	@Override
+	public void removeObserver(EcoSysObserver o) {
+		observers.remove(o);
 	}
 
 }

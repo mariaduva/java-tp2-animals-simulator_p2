@@ -1,6 +1,8 @@
 package simulator.model;
 
 public class DefaultRegion extends Region {
+	
+	final static String DEFAULT_REGION_NAME = "Default";
 
 	@Override
 	public double getFood(AnimalInfo a, double dt) {
@@ -14,6 +16,11 @@ public class DefaultRegion extends Region {
 
 	@Override
 	public void update(double dt) {
+	}
+	
+	@Override
+	public String toString() {
+		return DEFAULT_REGION_NAME; 
 	}
 
 }

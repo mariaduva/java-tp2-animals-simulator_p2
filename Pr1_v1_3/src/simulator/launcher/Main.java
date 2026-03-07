@@ -57,19 +57,19 @@ public class Main {
 		}
 	}
 
-	private final static Double DEFAULT_TIME = 10.0; // in seconds
+	private final static Double DEFAULT_TIME = 10.0;
 	private final static Double DEFAULT_DELTA_TIME = 0.03;
 
 	private static Double time = null;
 	private static String inFile = null;
-	private static Double deltaTime = null;
+	public static Double deltaTime = null;
 	private static String outFile = null;
 	private static boolean simpleViewer = false;
 
 	private static ExecMode mode = ExecMode.BATCH;
 
-	private static Factory<Animal> animalsFactory;
-	private static Factory<Region> regionsFactory;
+	public static Factory<Animal> animalsFactory;
+	public static Factory<Region> regionsFactory;
 
 	private static void parseArgs(String[] args) {
 

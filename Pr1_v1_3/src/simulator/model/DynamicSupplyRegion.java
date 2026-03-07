@@ -3,6 +3,8 @@ package simulator.model;
 import simulator.misc.Utils;
 
 public class DynamicSupplyRegion extends Region {
+	final static String DYNAMIC_REGION_NAME = "Dynamic";
+
 
 	private double food;
 	private double growFactor;
@@ -41,5 +43,11 @@ public class DynamicSupplyRegion extends Region {
 			this.food += dt * growFactor;
 		}
 	}
+	
+	@Override
+	public String toString() {
+		return DYNAMIC_REGION_NAME; 
+	}
+
 
 }

@@ -26,6 +26,14 @@ public abstract class Region implements Entity, FoodSupplier, RegionInfo {
 	final List<Animal> getAnimals() {
 		return Collections.unmodifiableList(animalsRegion);
 	}
+	
+	@Override
+	
+	public List<AnimalInfo> getAnimalsInfo(){
+		//una nueva ArrayList
+		
+		return new ArrayList<>(animalsRegion);
+	}
 
 	public JSONObject asJSON() {
 		JSONArray ja = new JSONArray();

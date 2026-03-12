@@ -6,8 +6,10 @@
 			<attribute name="module" value="true"/>
 		</attributes>
 	</classpathentry>
+	
 	<classpathentry kind="lib" path="C:/Users/majod/OneDrive/Documents/GitHub/java-tp2-animals-simulator_p2/Pr1_v1_3/lib/commons-cli-1.4.jar"/>
 	<classpathentry kind="lib" path="C:/Users/majod/OneDrive/Documents/GitHub/java-tp2-animals-simulator_p2/Pr1_v1_3/lib/json.jar"/>
 	<classpathentry kind="lib" path="C:/Users/majod/OneDrive/Documents/GitHub/java-tp2-animals-simulator_p2/Pr1_v1_3/lib/viewer.jar"/>
+
 	<classpathentry kind="output" path="bin"/>
 </classpath>

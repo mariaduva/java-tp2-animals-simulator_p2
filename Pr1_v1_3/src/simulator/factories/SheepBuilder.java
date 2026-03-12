@@ -6,6 +6,7 @@ import org.json.JSONObject;
 import simulator.misc.Utils;
 import simulator.misc.Vector2D;
 import simulator.model.Animal;
+import simulator.model.SelectFirst;
 import simulator.model.SelectionStrategy;
 import simulator.model.Sheep;
 
@@ -19,6 +20,13 @@ public class SheepBuilder extends Builder<Animal> {
 			throw new IllegalArgumentException("selectionFactory no puede ser nula");
 		this.selectionFactory = selectionFactory;
 	}
+	
+	@Override
+	protected void fillInData(JSONObject o) {
+	    o.put("speed", "speed of the sheep (optional)");
+	    o.put("sight_range", "sight range of the sheep (optional)");
+	    o.put("initial_energy", "initial energy (optional)");
+	}
 
 	@Override
 	protected Animal createInstance(JSONObject data) {
@@ -27,7 +35,7 @@ public class SheepBuilder extends Builder<Animal> {
 			if (data.has("mate_strategy"))
 				mate = this.selectionFactory.createInstance(data.getJSONObject("mate_strategy"));
 			else
-				mate = this.selectionFactory.createInstance(new JSONObject().put("type", "first"));
+				mate = new SelectFirst();//this.selectionFactory.createInstance(new JSONObject().put("type", "first"));
 
 			SelectionStrategy danger;
 
@@ -49,8 +57,8 @@ public class SheepBuilder extends Builder<Animal> {
 				double yMin = yRange.getDouble(0);
 				double yMax = yRange.getDouble(1);
 
-				double randomX = xMin + Utils.RAND.nextDouble() * (xMax - xMin);
-				double randomY = yMin + Utils.RAND.nextDouble() * (yMax - yMin);
+				double randomX = Utils.RAND.nextDouble(xMin, xMax);
+				double randomY = Utils.RAND.nextDouble(yMax - yMin);
 
 				pos = new Vector2D(randomX, randomY);
 			}

@@ -32,7 +32,7 @@ public class BuilderBasedFactory<T> implements Factory<T> {
 	@Override
 	public T createInstance(JSONObject info) {
 		if (info == null) {
-			throw new IllegalArgumentException("’info’ cannot be null");
+			throw new IllegalArgumentException("info cannot be null");
 		}
 
 		String type = info.getString("type");
@@ -48,7 +48,7 @@ public class BuilderBasedFactory<T> implements Factory<T> {
 				return instance;
 		}
 
-		throw new IllegalArgumentException("Unrecognized ‘info’:" + info.toString());
+		throw new IllegalArgumentException("Unrecognized info:" + info.toString());
 	}
 
 	@Override

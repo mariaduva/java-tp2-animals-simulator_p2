@@ -19,6 +19,13 @@ public class WolfBuilder extends Builder<Animal> {
 			throw new IllegalArgumentException("selectionFactory no puede ser nula");
 		this.strategyFactory = strategyFactory;
 	}
+	
+	@Override
+	protected void fillInData(JSONObject o) {
+	    o.put("speed", "speed of the wolf (optional)");
+	    o.put("sight_range", "sight range of the wolf (optional)");
+	    o.put("initial_energy", "initial energy (optional)");
+	}
 
 	@Override
 	protected Animal createInstance(JSONObject data) {
@@ -49,8 +56,8 @@ public class WolfBuilder extends Builder<Animal> {
 				double yMin = yRange.getDouble(0);
 				double yMax = yRange.getDouble(1);
 
-				double randomX = xMin + Utils.RAND.nextDouble() * (xMax - xMin);
-				double randomY = yMin + Utils.RAND.nextDouble() * (yMax - yMin);
+				double randomX = Utils.RAND.nextDouble(xMin, xMax);
+				double randomY = Utils.RAND.nextDouble(yMax - yMin);
 
 				pos = new Vector2D(randomX, randomY);
 			}

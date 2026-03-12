@@ -9,6 +9,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import simulator.model.AnimalInfo;
+import simulator.model.EcoSysObserver;
 import simulator.model.MapInfo;
 import simulator.model.Simulator;
 import simulator.view.SimpleObjectViewer;
@@ -114,6 +115,26 @@ public class Controller {
 			ol.add(new ObjInfo(a.getGeneticCode(), (int) a.getPosition().getX(), (int) a.getPosition().getY(),
 					(int) Math.round(a.getAge()) + 2));
 		return ol;
+	}
+	
+	public void reset(int cols, int rows, int width, int height) {
+		sim.reset(cols, rows, width, height);
+	}
+	
+	public void advance(double dt){
+		sim.advance(dt);
+	}
+	
+	public void addObserver(EcoSysObserver o) {
+		sim.addObserver(o);
+	}
+	
+	public void removeObserver(EcoSysObserver o) {
+		sim.removeObserver(o);
+	}
+	
+	public void setRegions(JSONObject rs) {
+		
 	}
 
 }

@@ -6,6 +6,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.ArrayList;
 
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -43,6 +46,47 @@ public class RegionManager implements AnimalMapView {
 
 		this.animalRegion = new HashMap<>();
 	}
+	
+	@Override 
+	public Iterator<MapInfo.RegionData> iterator(){
+		return new RegionIterator();
+	}
+	
+	//Clase interna para el iterator
+	
+	public class RegionIterator implements Iterator<MapInfo.RegionData>{
+		private int currentRow=0;
+		private int currentCol=0;
+		
+		@Override
+		public boolean hasNext() {
+			return currentRow <rows;
+		}
+		
+		@Override
+		public MapInfo.RegionData next(){
+			if(!hasNext()) {
+				throw new NoSuchElementException("No hay mas regiones");
+			}
+			
+			//Obtener la region actual
+			Region region=regions[currentRow][currentCol];
+			
+			//Crear el RegionData con la pos y la region 
+			MapInfo.RegionData data= new MapInfo.RegionData(currentRow,currentCol, region);
+			
+			//Avanzar al siguiente elemento
+			currentCol++;
+			if(currentCol >= cols) {
+				currentCol=0;
+				currentRow++;
+			}
+			return data;
+		}
+		
+	}
+	
+	
 
 	public void setRegion(int row, int col, Region r) {
 		Region old = this.regions[row][col];

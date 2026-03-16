@@ -8,6 +8,8 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.swing.SwingUtilities;
+
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;
 import org.apache.commons.cli.DefaultParser;
@@ -34,6 +36,7 @@ import simulator.model.Animal;
 import simulator.model.Region;
 import simulator.model.SelectionStrategy;
 import simulator.model.Simulator;
+import simulator.view.MainWindow;
 
 public class Main {
 
@@ -57,7 +60,8 @@ public class Main {
 		}
 	}
 
-	private final static Double DEFAULT_TIME = 10.0;
+	//Hay que hacer el default time público??
+	public final static Double DEFAULT_TIME = 10.0;
 	private final static Double DEFAULT_DELTA_TIME = 0.03;
 
 	private static Double time = null;
@@ -66,7 +70,7 @@ public class Main {
 	private static String outFile = null;
 	private static boolean simpleViewer = false;
 
-	private static ExecMode mode = ExecMode.BATCH;
+	private static ExecMode mode = ExecMode.GUI;
 
 	public static Factory<Animal> animalsFactory;
 	public static Factory<Region> regionsFactory;
@@ -222,7 +226,24 @@ public class Main {
 	}
 
 	private static void startGUIMode() throws Exception {
-		throw new UnsupportedOperationException("GUI mode is not ready yet ...");
+	    Simulator sim;
+	    Controller con;
+
+	    if (inFile != null) {
+	        InputStream is = new FileInputStream(new File(inFile));
+	        JSONObject conf = loadJSONFile(is);
+	        sim = new Simulator(conf.getInt("cols"), conf.getInt("rows"),
+	                            conf.getInt("width"), conf.getInt("height"),
+	                            animalsFactory, regionsFactory);
+	        con = new Controller(sim);
+	        con.loadData(conf);
+	    } else {
+	        // valores por defecto
+	        sim = new Simulator(20, 15, 800, 600, animalsFactory, regionsFactory);
+	        con = new Controller(sim);
+	    }
+
+	    SwingUtilities.invokeAndWait(() -> new MainWindow(con));
 	}
 
 	private static void start(String[] args) throws Exception {

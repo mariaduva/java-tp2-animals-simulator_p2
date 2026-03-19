@@ -26,8 +26,10 @@ public class MainWindow extends JFrame {
 	    
 
 	    // TODO crear ControlPanel y añadirlo en PAGE_START de mainPanel
-
+	    
 	    // TODO crear StatusBar y añadirlo en PAGE_END de mainPanel  
+	    StatusBar statusBar= new StatusBar(ctrl);
+	    mainPanel.add(statusBar,BorderLayout.PAGE_END);
 
 	    // Definición del panel de tablas (usa un BoxLayout vertical)  
 	    JPanel contentPanel = new JPanel();  

@@ -2,6 +2,8 @@ package simulator.view;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 import javax.swing.BoxLayout;
 import javax.swing.JFrame;
@@ -40,9 +42,9 @@ public class MainWindow extends JFrame {
 	    //TODO crear la tabla de regiones.  
 	    //      Usa setPreferredSize(new Dimension(500, 250)) para fijar su tamaño
 
-	    addWindowListener(new java.awt.event.WindowAdapter() {
+	    addWindowListener(new WindowAdapter() {
 	        @Override
-	        public void windowClosing(java.awt.event.WindowEvent e) {
+	        public void windowClosing(WindowEvent e) {
 	            ViewUtils.quit(MainWindow.this);
 	        }
 	    });

@@ -55,20 +55,18 @@ public class Controller {
 				}
 			}
 		}
-
+		
+		//cargar animales 
+		
 		JSONArray animalsArray = data.getJSONArray("animals");
-
-		for (int i = 0; i < animalsArray.length(); i++) {
-			JSONObject animalData = animalsArray.getJSONObject(i);
-
-			// Numero de animales a crear
-			int cantidad = animalData.getInt("amount");
-
-			// Especificacion del animal
-			JSONObject spec = animalData.getJSONObject("spec");
-
-			// Añadir N animales del mismo tipo
-			for (int j = 0; j < cantidad; j++) {
+		
+		for(int i=0; i <animalsArray.length(); i++) {
+			JSONObject animalData= animalsArray.getJSONObject(i);
+			
+			int cantidad =animalData.getInt("amount");
+			JSONObject spec=animalData.getJSONObject("spec");
+			
+			for(int j=0; j<cantidad; j++) {
 				this.sim.addAnimal(spec);
 			}
 		}

@@ -13,7 +13,9 @@ import simulator.control.Controller;
 
 public class MainWindow extends JFrame {
 
-	  private Controller ctrl;
+	private static final long serialVersionUID = 1L;
+	
+	private Controller ctrl;
 
 	  public MainWindow(Controller ctrl) {  
 	    super("[ECOSYSTEM SIMULATOR]");  
@@ -35,6 +37,9 @@ public class MainWindow extends JFrame {
 	    JPanel contentPanel = new JPanel();  
 	    contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));  
 	    mainPanel.add(contentPanel, BorderLayout.CENTER);
+	    
+	    StatusBar statusBar = new StatusBar(ctrl);
+	    mainPanel.add(statusBar, BorderLayout.PAGE_END);
 
 	    //TODO crear la tabla de especies y añadirla a contentPanel.
 	    //      Usa setPreferredSize(new Dimension(500, 250)) para fijar su tamaño

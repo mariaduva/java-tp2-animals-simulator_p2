@@ -9,7 +9,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
-import javax.swing.SwingConstants;
+
 
 import simulator.control.Controller;
 import simulator.model.AnimalInfo;
@@ -38,8 +38,9 @@ public class StatusBar extends JPanel implements EcoSysObserver {
 		
 		//Crear labels
 		timeLabel = new JLabel("Time: 0.00");
-		animalsLabel = new JLabel("Animals: 0");
-		dimensionsLabel = new JLabel("Dimensions: 0x0");
+		animalsLabel = new JLabel("Total Animals: 0");
+		dimensionsLabel = new JLabel("Dimensions: 0x0  0x0");
+		
 		
 		//Añadir primer label
 		this.add(timeLabel);
@@ -62,15 +63,15 @@ public class StatusBar extends JPanel implements EcoSysObserver {
 	//Metodos para actualizar la informacion
 	
 	private void updateTime (double time) {
-		timeLabel.setText(String.format("Time: ", time));
+		timeLabel.setText(String.format("Time: %.3f", time));
 	}
 	
 	private void updateAnimals (int count) {
 		animalsLabel.setText("Animals: " + count);
 	}
 	
-	private void updateDimensions(int width, int height) {
-		dimensionsLabel.setText(String.format("Dimensions: ", width,height));
+	private void updateDimensions(int width, int height,int cols, int rows) {
+		dimensionsLabel.setText(String.format("Dimensions: %dx%d  %dx%d ", width,height,cols,rows));
 	}
 	
 	
@@ -80,14 +81,16 @@ public class StatusBar extends JPanel implements EcoSysObserver {
 	public void onRegister(double time, MapInfo map, List<AnimalInfo>animals) {
 		updateTime(time);
 		updateAnimals(animals.size());
-		updateDimensions(map.getWidth(),map.getHeight());
+		updateDimensions(map.getWidth(),map.getHeight(), map.getCols(), map.getRows());
+		
 	}
 	
 	@Override
 	public void onReset(double time, MapInfo map, List<AnimalInfo>animals) {
 		updateTime(time);
 		updateAnimals(animals.size());
-		updateDimensions(map.getWidth(),map.getHeight());
+		updateDimensions(map.getWidth(),map.getHeight(), map.getCols(), map.getRows());
+		
 		
 	}
 	

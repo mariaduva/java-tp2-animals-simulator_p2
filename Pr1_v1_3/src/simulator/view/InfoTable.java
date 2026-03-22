@@ -5,12 +5,15 @@ import java.awt.Color;
 
 import javax.swing.BorderFactory;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
 import javax.swing.table.TableModel;
 
 public class InfoTable extends JPanel {
 
 	  private String title;  
 	  private TableModel tableModel;
+	  private JTable table;
 
 	  InfoTable(String title, TableModel tableModel) {  
 	    this.title = title;  
@@ -19,11 +22,14 @@ public class InfoTable extends JPanel {
 	  }
 
 	  private void initGUI() {  
-		  setLayout(new BorderLayout());  
-		  this.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-		  
-	    // TODO añadir un borde con título al JPanel, con el texto this.title
-	    // TODO añadir un JTable (con barra de desplazamiento vertical) que use  
-	    //      this.tableModel
-	  }  
+		    setLayout(new BorderLayout());  
+		    this.setBorder(BorderFactory.createTitledBorder(this.title));
+		    
+		    this.table = new JTable(this.tableModel);
+		    JScrollPane scrollPane = new JScrollPane(this.table,
+		        JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
+		        JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+		    
+		    this.add(scrollPane, BorderLayout.CENTER);
+		}
 	}

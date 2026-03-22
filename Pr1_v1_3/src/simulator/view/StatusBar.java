@@ -25,7 +25,6 @@ public class StatusBar extends JPanel implements EcoSysObserver {
 	private JLabel timeLabel;
 	private JLabel animalsLabel;
 	private JLabel dimensionsLabel;
-	private JLabel regionsLabel;
 	
 	StatusBar(Controller ctrl){
 		initGUI();
@@ -41,7 +40,6 @@ public class StatusBar extends JPanel implements EcoSysObserver {
 		timeLabel = new JLabel("Time: 0.00");
 		animalsLabel = new JLabel("Animals: 0");
 		dimensionsLabel = new JLabel("Dimensions: 0x0");
-		regionsLabel = new JLabel("Regions: 0x0");
 		
 		//Añadir primer label
 		this.add(timeLabel);
@@ -53,8 +51,6 @@ public class StatusBar extends JPanel implements EcoSysObserver {
 		this.add(createVerticalSeparator());
 		this.add(dimensionsLabel);
 		
-		this.add(createVerticalSeparator());
-		this.add(regionsLabel);
 	}
 	
 	private JSeparator createVerticalSeparator() {
@@ -77,9 +73,6 @@ public class StatusBar extends JPanel implements EcoSysObserver {
 		dimensionsLabel.setText(String.format("Dimensions: ", width,height));
 	}
 	
-	private void updateRegions(int cols, int rows) {
-		regionsLabel.setText(String.format("Regions: ", cols,rows));
-	}
 	
 	//Implementacion de ECOSYSOBSERVER
 	
@@ -88,7 +81,6 @@ public class StatusBar extends JPanel implements EcoSysObserver {
 		updateTime(time);
 		updateAnimals(animals.size());
 		updateDimensions(map.getWidth(),map.getHeight());
-		updateRegions(map.getCols(),map.getRows());
 	}
 	
 	@Override
@@ -96,7 +88,6 @@ public class StatusBar extends JPanel implements EcoSysObserver {
 		updateTime(time);
 		updateAnimals(animals.size());
 		updateDimensions(map.getWidth(),map.getHeight());
-		updateRegions(map.getCols(),map.getRows());
 		
 	}
 	
@@ -106,14 +97,14 @@ public class StatusBar extends JPanel implements EcoSysObserver {
 		updateAnimals(animals.size());
 	}
 	
-	@Override
-	public void onRegionSet(int row, int col, MapInfo mao, RegionInfo r) {
-		
-	}
 
 	@Override 
 	public void onAdvance(double time, MapInfo map, List <AnimalInfo>animals, double dt) {
 		updateTime(time);
 		updateAnimals(animals.size());
+	}
+
+	@Override
+	public void onRegionSet(int row, int col, MapInfo map, RegionInfo r) {
 	}
 }

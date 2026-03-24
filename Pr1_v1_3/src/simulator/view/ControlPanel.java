@@ -28,7 +28,8 @@ import simulator.launcher.Main;
 
 class ControlPanel extends JPanel {
 
-	  private Controller ctrl;  
+	private static final long serialVersionUID = 1L;
+	private Controller ctrl;  
 	  private ChangeRegionsDialog changeRegionsDialog;
 
 	  private JToolBar toolaBar;  

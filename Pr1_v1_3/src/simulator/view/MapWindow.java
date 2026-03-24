@@ -15,7 +15,8 @@ import simulator.model.RegionInfo;
 
 class MapWindow extends JFrame implements EcoSysObserver {
 
-	  private Controller ctrl;  
+	private static final long serialVersionUID = 1L;
+	private Controller ctrl;  
 	  private AbstractMapViewer viewer;  
 	  private Frame parent;
 
@@ -76,4 +77,5 @@ class MapWindow extends JFrame implements EcoSysObserver {
 		// TODO Auto-generated method stub
 		
 	}
+	
 	}

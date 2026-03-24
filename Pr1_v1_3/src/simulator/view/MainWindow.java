@@ -38,6 +38,10 @@ public class MainWindow extends JFrame {
 	    
 	    StatusBar statusBar = new StatusBar(ctrl);
 	    mainPanel.add(statusBar, BorderLayout.PAGE_END);
+	    
+	    InfoTable speciesTable = new InfoTable("Species", new SpeciesTableModel(this.ctrl));
+	    speciesTable.setPreferredSize(new Dimension(500, 250));
+	    contentPanel.add(speciesTable);
 
 	    //TODO crear la tabla de especies y añadirla a contentPanel.
 	    //      Usa setPreferredSize(new Dimension(500, 250)) para fijar su tamaño

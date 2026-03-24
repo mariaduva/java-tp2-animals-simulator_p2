@@ -1,6 +1,5 @@
 package simulator.view;
 
-import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.util.List;
@@ -20,7 +19,8 @@ import simulator.model.RegionInfo;
 
 
 public class StatusBar extends JPanel implements EcoSysObserver {
-	
+
+	private static final long serialVersionUID = 1L;
 	//Atributos para mostrar informacion
 	private JLabel timeLabel;
 	private JLabel animalsLabel;

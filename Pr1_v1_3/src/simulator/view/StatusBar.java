@@ -1,6 +1,5 @@
 package simulator.view;
 
-
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.util.List;
@@ -20,12 +19,12 @@ import simulator.model.RegionInfo;
 
 
 public class StatusBar extends JPanel implements EcoSysObserver {
-	
+
+	private static final long serialVersionUID = 1L;
 	//Atributos para mostrar informacion
 	private JLabel timeLabel;
 	private JLabel animalsLabel;
 	private JLabel dimensionsLabel;
-	
 	
 	StatusBar(Controller ctrl){
 		initGUI();
@@ -76,7 +75,6 @@ public class StatusBar extends JPanel implements EcoSysObserver {
 	}
 	
 	
-	
 	//Implementacion de ECOSYSOBSERVER
 	
 	@Override
@@ -102,14 +100,14 @@ public class StatusBar extends JPanel implements EcoSysObserver {
 		updateAnimals(animals.size());
 	}
 	
-	@Override
-	public void onRegionSet(int row, int col, MapInfo mao, RegionInfo r) {
-		
-	}
 
 	@Override 
 	public void onAdvance(double time, MapInfo map, List <AnimalInfo>animals, double dt) {
 		updateTime(time);
 		updateAnimals(animals.size());
+	}
+
+	@Override
+	public void onRegionSet(int row, int col, MapInfo map, RegionInfo r) {
 	}
 }

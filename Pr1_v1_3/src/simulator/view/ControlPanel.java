@@ -5,6 +5,7 @@ import java.awt.Dimension;
 import java.io.File;
 import java.io.FileInputStream;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 import javax.swing.Box;
@@ -27,7 +28,8 @@ import simulator.launcher.Main;
 
 class ControlPanel extends JPanel {
 
-	  private Controller ctrl;  
+	private static final long serialVersionUID = 1L;
+	private Controller ctrl;  
 	  private ChangeRegionsDialog changeRegionsDialog;
 
 	  private JToolBar toolaBar;  
@@ -129,6 +131,8 @@ class ControlPanel extends JPanel {
 	    this.spinner = new JSpinner(new SpinnerNumberModel((double)Main.DEFAULT_TIME, 1.0, 100000.0, 0.1));
 	    JSpinner.NumberEditor editor = new JSpinner.NumberEditor(this.spinner, "0.000");
 	    this.spinner.setEditor(editor);
+	    this.spinner.setPreferredSize(new Dimension(100, 50));
+	    this.spinner.setMaximumSize(new Dimension(100, 50));
 	    this.spinner.setToolTipText("Simulation steps to run: 1-100000");  
 	    this.toolaBar.add(spinner);
 	    
@@ -136,7 +140,8 @@ class ControlPanel extends JPanel {
 	    JLabel timeLb = new JLabel("Delta-Time:");
 	    this.toolaBar.add(timeLb);
 	    this.timeField = new JTextField(Main.deltaTime.toString());
-	    timeField.setPreferredSize(new Dimension(100, 30));
+	    this.timeField.setPreferredSize(new Dimension(100, 50));
+	    this.timeField.setMaximumSize(new Dimension(100, 50));
 	    this.timeField.setToolTipText("Real time (seconds) correspondin to a step");  
 	    this.toolaBar.add(timeField);
 	    this.toolaBar.addSeparator();  
@@ -151,15 +156,19 @@ class ControlPanel extends JPanel {
 	    this.quitButton.addActionListener((e) -> ViewUtils.quit(this));  
 	    this.toolaBar.add(quitButton);
 
-	    buttons.add(loadDataButton);
-	    buttons.add(newVisorButton);
-	    buttons.add(regionsTableButton);
-	    buttons.add(runButton);
-	    buttons.add(quitButton);
+	    this.buttons.add(loadDataButton);
+	    this.buttons.add(newVisorButton);
+	    this.buttons.add(regionsTableButton);
+	    this.buttons.add(runButton);
+	    this.buttons.add(quitButton);
 
 	  }   
 	  
 	  private void runSim(int n, double dt) {  
+//		  for (int i = 0; i < n; i++) {
+//			this.ctrl.advance(dt);
+//		}
+		  
 		    if (n > 0 && !this.stopped) {  
 		        try {  
 		            this.ctrl.advance(dt);  

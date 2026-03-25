@@ -29,11 +29,6 @@ public class MainWindow extends JFrame {
 	
 
 	    //Definición del panel de tablas (usa un BoxLayout vertical)
-	   
-
-	
-	    
-	   
 	    StatusBar statusBar= new StatusBar(ctrl);
 	    mainPanel.add(statusBar,BorderLayout.PAGE_END);
 
@@ -42,13 +37,14 @@ public class MainWindow extends JFrame {
 	    JPanel contentPanel = new JPanel();  
 	    contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));  
 	    mainPanel.add(contentPanel, BorderLayout.CENTER);
+	    
+	    InfoTable regionsTable= new InfoTable("Regions", new RegionsTableModel(ctrl));
+	    contentPanel.add(regionsTable);
 
 	    //TODO crear la tabla de especies y añadirla a contentPanel.
 	    //      Usa setPreferredSize(new Dimension(500, 250)) para fijar su tamaño
 
-	    //TODO crear la tabla de regiones.  
-	    //      Usa setPreferredSize(new Dimension(500, 250)) para fijar su tamaño
-
+	   
 	    addWindowListener(new java.awt.event.WindowAdapter() {
 	        @Override
 	        public void windowClosing(java.awt.event.WindowEvent e) {

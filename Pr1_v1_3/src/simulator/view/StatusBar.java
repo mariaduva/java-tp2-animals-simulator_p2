@@ -1,6 +1,6 @@
 package simulator.view;
 
-import java.awt.Component;
+
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.util.List;
@@ -40,7 +40,7 @@ public class StatusBar extends JPanel implements EcoSysObserver {
 		//Crear labels
 		timeLabel = new JLabel("Time: 0.00");
 		animalsLabel = new JLabel("Total Animals: 0");
-		dimensionsLabel = new JLabel("Dimensions: 0x0  0x0");
+		dimensionsLabel = new JLabel("Dimension: 0x0  0x0");
 		
 		
 		//Añadir primer label

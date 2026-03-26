@@ -71,7 +71,7 @@ public class StatusBar extends JPanel implements EcoSysObserver {
 	}
 	
 	private void updateDimensions(int width, int height,int cols, int rows) {
-		dimensionsLabel.setText(String.format("Dimensions: %dx%d  %dx%d ", width,height,cols,rows));
+		dimensionsLabel.setText(String.format("Dimension: %dx%d  %dx%d ", width,height,cols,rows));
 	}
 	
 	

@@ -7,7 +7,9 @@ import java.util.List;
 import javax.swing.BoxLayout;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JDialog;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTextArea;
 import javax.swing.table.DefaultTableModel;
 
 import org.json.JSONObject;
@@ -20,8 +22,11 @@ import simulator.model.RegionInfo;
 import simulator.launcher.Main;
 
 class ChangeRegionsDialog extends JDialog implements EcoSysObserver {
+	
+	final static String HLP_TEXT = ""; 
 
-	  private DefaultComboBoxModel<String> regionsModel;  
+	private static final long serialVersionUID = 1L;
+	private DefaultComboBoxModel<String> regionsModel;  
 	  private DefaultComboBoxModel<String> fromRowModel;  
 	  private DefaultComboBoxModel<String> toRowModel;  
 	  private DefaultComboBoxModel<String> fromColModel;  
@@ -33,7 +38,8 @@ class ChangeRegionsDialog extends JDialog implements EcoSysObserver {
 
 	  private String[] headers = { "Key", "Value", "Description" };
 
-	  // TODO en caso de ser necesario, añadir los atributos aquí…  
+		private JTextArea helpText;
+	  
 	  ChangeRegionsDialog(Controller ctrl) {  
 	    super((Frame)null, true);  
 	    this.ctrl = ctrl;  
@@ -46,10 +52,22 @@ class ChangeRegionsDialog extends JDialog implements EcoSysObserver {
 	    JPanel mainPanel = new JPanel();  
 	    mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));  
 	    setContentPane(mainPanel);
+	    
+	    JPanel helpTextPanel = new JPanel();
+	    this.helpText = new JTextArea();
+	    
+	    mainPanel.add(helpTextPanel);
+	    
+	    
+	    
+	    JPanel tablePanel = new JPanel();
+	    mainPanel.add(tablePanel);
+	    
+	    JPanel spinnersPanel = new JPanel();
+	    mainPanel.add(spinnersPanel);
 
-	    // TODO crea varios paneles para organizar los componentes visuales en el  
-	    //      dialogo, y añadelos al mainpanel. P.ej., uno para el texto de ayuda,
-	    //      uno para la tabla, uno para los combobox, y uno para los botones.  
+	    JPanel buttonsPanel = new JPanel();
+	    mainPanel.add(buttonsPanel);
 
 	    // TODO crear el texto de ayuda que aparece en la parte superior del diálogo y  
 	    //      añadirlo al panel correspondiente diálogo (Ver el apartado Figuras)

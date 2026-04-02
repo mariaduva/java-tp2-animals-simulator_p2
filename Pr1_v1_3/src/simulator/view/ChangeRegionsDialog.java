@@ -1,151 +1,225 @@
 package simulator.view;
 
+import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Frame;
 import java.util.List;
 
 import javax.swing.BoxLayout;
 import javax.swing.DefaultComboBoxModel;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JTextArea;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import simulator.control.Controller;
+import simulator.launcher.Main;
 import simulator.model.AnimalInfo;
 import simulator.model.EcoSysObserver;
 import simulator.model.MapInfo;
 import simulator.model.RegionInfo;
-import simulator.launcher.Main;
 
 class ChangeRegionsDialog extends JDialog implements EcoSysObserver {
-	
-	final static String HLP_TEXT = ""; 
 
-	private static final long serialVersionUID = 1L;
-	private DefaultComboBoxModel<String> regionsModel;  
-	  private DefaultComboBoxModel<String> fromRowModel;  
-	  private DefaultComboBoxModel<String> toRowModel;  
-	  private DefaultComboBoxModel<String> fromColModel;  
-	  private DefaultComboBoxModel<String> toColModel;
+    final static String HLP_TEXT = "<html>Select a region type, the rows/cols range, and provide values for the parameters in the <b>Value column</b> (default values are used for parameters with no value).</html>";
+    private static final long serialVersionUID = 1L;
 
-	  private DefaultTableModel dataTableModel;  
-	  private Controller ctrl;  
-	  private List<JSONObject> regionsInfo;
+    private DefaultComboBoxModel<String> regionsModel;
+    private DefaultComboBoxModel<String> fromRowModel;
+    private DefaultComboBoxModel<String> toRowModel;
+    private DefaultComboBoxModel<String> fromColModel;
+    private DefaultComboBoxModel<String> toColModel;
 
-	  private String[] headers = { "Key", "Value", "Description" };
+    private DefaultTableModel dataTableModel;
+    private Controller ctrl;
+    private List<JSONObject> regionsInfo;
 
-		private JTextArea helpText;
-	  
-	  ChangeRegionsDialog(Controller ctrl) {  
-	    super((Frame)null, true);  
-	    this.ctrl = ctrl;  
-	    initGUI();  
-	    // TODO registrar this como observer;  
-	  }
+    private String[] headers = { "Key", "Value", "Description" };
 
-	  private void initGUI() {  
-	    setTitle("Change Regions");  
-	    JPanel mainPanel = new JPanel();  
-	    mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));  
-	    setContentPane(mainPanel);
-	    
-	    JPanel helpTextPanel = new JPanel();
-	    this.helpText = new JTextArea();
-	    
-	    mainPanel.add(helpTextPanel);
-	    
-	    
-	    
-	    JPanel tablePanel = new JPanel();
-	    mainPanel.add(tablePanel);
-	    
-	    JPanel spinnersPanel = new JPanel();
-	    mainPanel.add(spinnersPanel);
+    private JLabel helpText;
+    private JComboBox<String> regionsCombo;
 
-	    JPanel buttonsPanel = new JPanel();
-	    mainPanel.add(buttonsPanel);
+    ChangeRegionsDialog(Controller ctrl) {
+        super((Frame) null, true);
+        this.ctrl = ctrl;
+        initGUI();
+        this.ctrl.addObserver(this);
+    }
 
-	    // TODO crear el texto de ayuda que aparece en la parte superior del diálogo y  
-	    //      añadirlo al panel correspondiente diálogo (Ver el apartado Figuras)
+    private void initGUI() {
+        setTitle("Change Regions");
+        setLayout(new BorderLayout());
 
-	    // this.regionsInfo se usará para establecer la información en la tabla  
-	    this.regionsInfo = Main.regionsFactory.getInfo();
+        // Panel de texto de ayuda - NORTE
+        JPanel helpTextPanel = new JPanel(new BorderLayout());
+        this.helpText = new JLabel(HLP_TEXT);
+        this.helpText.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
+        helpTextPanel.add(this.helpText);
+        add(helpTextPanel, BorderLayout.NORTH);
 
-	    // this.dataTableModel es un modelo de tabla que incluye todos los parámetros de  
-	    // la region
-	    this.dataTableModel = new DefaultTableModel() {  
-	      @Override  
-	      public boolean isCellEditable(int row, int column) {  
-	    	  return column == 1;
-	      }  
-	    };  
-	    this.dataTableModel.setColumnIdentifiers(this.headers);
+        // Tabla - CENTRO (se expande)
+        this.dataTableModel = new DefaultTableModel() {
+            private static final long serialVersionUID = 1L;
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return column == 1;
+            }
+        };
+        
+        this.dataTableModel.setColumnIdentifiers(this.headers);
+        JTable table = new JTable(dataTableModel);
+        table.getColumnModel().getColumn(0).setPreferredWidth(100); 
+        table.getColumnModel().getColumn(1).setPreferredWidth(100); 
+        table.getColumnModel().getColumn(2).setPreferredWidth(380);
+        JScrollPane scroll = new JScrollPane(table);
+        scroll.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        add(scroll, BorderLayout.CENTER);
 
-	    // TODO crear un JTable que use dataTableModel, y añadirlo al diálogo
+        // Panel inferior - SUR
+        JPanel southPanel = new JPanel();
+        southPanel.setLayout(new BoxLayout(southPanel, BoxLayout.Y_AXIS));
 
-	    // this.regionsModel es un modelo de combobox que incluye los tipos de regiones
-	    this.regionsModel = new DefaultComboBoxModel<>();
+        // Panel de comboboxes
+        JPanel spinnersPanel = new JPanel();
+        this.regionsModel = new DefaultComboBoxModel<>();
+        this.regionsInfo = Main.regionsFactory.getInfo();
+        for (JSONObject info : regionsInfo)
+            regionsModel.addElement(info.getString("desc"));
 
-	    // TODO añadir la descripción de todas las regiones a regionsModel. Para eso
-	    //      usa la clave “desc” o “type” de los JSONObject en regionsInfo,
-	    //      ya que estos nos dan información sobre lo que puede crear la factoría.
+        this.regionsCombo = new JComboBox<>(regionsModel);
+        this.regionsCombo.addActionListener(e -> updateTable(regionsCombo.getSelectedIndex()));
+        spinnersPanel.add(new JLabel("Region type:"));
+        spinnersPanel.add(regionsCombo);
 
-	    // TODO crear un combobox que use regionsModel y añadirlo al diálogo.
+        fromRowModel = new DefaultComboBoxModel<>();
+        toRowModel = new DefaultComboBoxModel<>();
+        fromColModel = new DefaultComboBoxModel<>();
+        toColModel = new DefaultComboBoxModel<>();
 
-	    // TODO crear 4 modelos de combobox para this.fromRowModel, this.toRowModel,
-	    //      this.fromColModel y this.toColModel.
+        spinnersPanel.add(new JLabel("Row from/to:"));
+        spinnersPanel.add(new JComboBox<>(fromRowModel));
+        spinnersPanel.add(new JComboBox<>(toRowModel));
+        spinnersPanel.add(new JLabel("Column from/to:"));
+        spinnersPanel.add(new JComboBox<>(fromColModel));
+        spinnersPanel.add(new JComboBox<>(toColModel));
+        southPanel.add(spinnersPanel);
 
-	    // TODO crear 4 combobox que usen estos modelos y añadirlos al diálogo.
+        // Panel de botones
+        JPanel buttonsPanel = new JPanel();
+        JButton okButton = new JButton("OK");
+        JButton cancelButton = new JButton("Cancel");
+        cancelButton.addActionListener(e -> setVisible(false));
+        okButton.addActionListener(e -> onOK());
+        buttonsPanel.add(cancelButton);
+        buttonsPanel.add(okButton);
+        southPanel.add(buttonsPanel);
 
-	    // TODO crear los botones OK y Cancel y añadirlos al diálogo.
+        add(southPanel, BorderLayout.SOUTH);
 
-	    setPreferredSize(new Dimension(700, 400)); // puedes usar otro tamaño  
-	    pack();  
-	    setResizable(false);  
-	    setVisible(false);  
-	  }
+        updateTable(0);
 
-	  public void open(Frame parent) {
-	    setLocation(
-	      parent.getLocation().x + parent.getWidth() / 2 - getWidth() / 2,
-	      parent.getLocation().y + parent.getHeight() / 2 - getHeight() / 2);
-	    pack();  
-	    setVisible(true);  
-	  }
+        setPreferredSize(new Dimension(700, 400));
+        pack();
+        setResizable(false);
+        setVisible(false);
+    }
+    
+    
+    private void onOK() {
+        try {
+            JSONObject regionData = new JSONObject();
+            for (int i = 0; i < dataTableModel.getRowCount(); i++) {
+                String key   = (String) dataTableModel.getValueAt(i, 0);
+                String value = (String) dataTableModel.getValueAt(i, 1);
+                if (value != null && !value.isEmpty())
+                    regionData.put(key, value);
+            }
 
-	@Override
-	public void onRegister(double time, MapInfo map, List<AnimalInfo> animals) {
-		// TODO Auto-generated method stub
-		
-	}
+            int idx        = regionsCombo.getSelectedIndex();
+            String regType = regionsInfo.get(idx).getString("type");
 
-	@Override
-	public void onReset(double time, MapInfo map, List<AnimalInfo> animals) {
-		// TODO Auto-generated method stub
-		
-	}
+            int rowFrom = Integer.parseInt((String) fromRowModel.getSelectedItem());
+            int rowTo   = Integer.parseInt((String) toRowModel.getSelectedItem());
+            int colFrom = Integer.parseInt((String) fromColModel.getSelectedItem());
+            int colTo   = Integer.parseInt((String) toColModel.getSelectedItem());
 
-	@Override
-	public void onAnimalAdded(double time, MapInfo map, List<AnimalInfo> animals, AnimalInfo a) {
-		// TODO Auto-generated method stub
-		
-	}
+            JSONObject spec = new JSONObject();
+            spec.put("type", regType);
+            spec.put("data", regionData);
 
-	@Override
-	public void onRegionSet(int row, int col, MapInfo map, RegionInfo r) {
-		// TODO Auto-generated method stub
-		
-	}
+            JSONObject region = new JSONObject();
+            region.put("row",  new JSONArray(new int[]{rowFrom, rowTo}));
+            region.put("col",  new JSONArray(new int[]{colFrom, colTo}));
+            region.put("spec", spec);
 
-	@Override
-	public void onAdvance(double time, MapInfo map, List<AnimalInfo> animals, double dt) {
-		// TODO Auto-generated method stub
-		
-	}
+            JSONObject json = new JSONObject();
+            json.put("regions", new JSONArray().put(region));
 
-	  // TODO el resto de métodos van aquí…
-	}
+            ctrl.setRegions(json);
+            setVisible(false);
+        } catch (Exception ex) {
+            ViewUtils.showErrorMsg(ex.getMessage());
+        }
+    }
+
+    private void updateTable(int idx) {
+        dataTableModel.setRowCount(0);
+        if (idx < 0 || idx >= regionsInfo.size()) return;
+
+        JSONObject info = regionsInfo.get(idx);
+        JSONObject data = info.getJSONObject("data");
+
+        for (String key : data.keySet())
+            dataTableModel.addRow(new Object[]{key, "", data.getString(key)});
+    }
+
+    private void updateCoords(MapInfo map) {
+        fromRowModel.removeAllElements();
+        toRowModel.removeAllElements();
+        fromColModel.removeAllElements();
+        toColModel.removeAllElements();
+
+        for (int i = 0; i < map.getRows(); i++) {
+            fromRowModel.addElement(String.valueOf(i));
+            toRowModel.addElement(String.valueOf(i));
+        }
+        for (int j = 0; j < map.getCols(); j++) {
+            fromColModel.addElement(String.valueOf(j));
+            toColModel.addElement(String.valueOf(j));
+        }
+    }
+
+    public void open(Frame parent) {
+        setLocation(
+            parent.getLocation().x + parent.getWidth() / 2 - getWidth() / 2,
+            parent.getLocation().y + parent.getHeight() / 2 - getHeight() / 2);
+        pack();
+        setVisible(true);
+    }
+
+    @Override
+    public void onRegister(double time, MapInfo map, List<AnimalInfo> animals) {
+        updateCoords(map);
+    }
+
+    @Override
+    public void onReset(double time, MapInfo map, List<AnimalInfo> animals) {
+        updateCoords(map);
+    }
+
+    @Override
+    public void onAnimalAdded(double time, MapInfo map, List<AnimalInfo> animals, AnimalInfo a) {}
+
+    @Override
+    public void onRegionSet(int row, int col, MapInfo map, RegionInfo r) {}
+
+    @Override
+    public void onAdvance(double time, MapInfo map, List<AnimalInfo> animals, double dt) {}
+}

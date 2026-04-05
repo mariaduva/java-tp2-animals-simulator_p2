@@ -6,6 +6,10 @@ import java.util.List;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+
 
 import simulator.control.Controller;
 import simulator.model.AnimalInfo;
@@ -13,7 +17,7 @@ import simulator.model.EcoSysObserver;
 import simulator.model.MapInfo;
 import simulator.model.RegionInfo;
 
-class MapWindow extends JFrame implements EcoSysObserver {
+public class MapWindow extends JFrame implements EcoSysObserver {
 
 	private static final long serialVersionUID = 1L;
 	private Controller ctrl;  
@@ -25,19 +29,30 @@ class MapWindow extends JFrame implements EcoSysObserver {
 	    this.ctrl = ctrl;  
 	    this.parent = parent;  
 	    intiGUI();  
-	    // TODO registrar this como observador  
+	    ctrl.addObserver(this);
 	  }
 
 	  private void intiGUI() {  
 	    JPanel mainPanel = new JPanel(new BorderLayout());  
 	    // TODO poner contentPane como mainPanel
+	    setContentPane(mainPanel);
 
 	    // TODO crear el viewer y añadirlo a mainPanel (en el centro)
+	    this.viewer=new MapViewer();
+	    mainPanel.add(viewer,BorderLayout.CENTER);
 
 	    // TODO en el método windowClosing, eliminar ‘MapWindow.this’ de los
 	    //      observadores
 	    //addWindowListener(new WindowListener() { ... });
-
+	    addWindowListener(new WindowAdapter(){
+	    	@Override
+	    	public void windowClosing(WindowEvent e) {
+	    		ctrl.removeObserver(MapWindow.this);
+	    		dispose();
+	    	}
+	    });
+	   
+	
 	    pack();
 	    if (this.parent != null)
 	      setLocation(
@@ -50,31 +65,41 @@ class MapWindow extends JFrame implements EcoSysObserver {
 
 	@Override
 	public void onRegister(double time, MapInfo map, List<AnimalInfo> animals) {
-		// TODO Auto-generated method stub
+		SwingUtilities.invokeLater(()-> {
+			viewer.reset(time,  map, animals);
+			pack();
+		});
 		
 	}
 
 	@Override
 	public void onReset(double time, MapInfo map, List<AnimalInfo> animals) {
-		// TODO Auto-generated method stub
+		SwingUtilities.invokeLater(()->{
+			viewer.reset(time, map, animals);
+		});
 		
 	}
 
 	@Override
 	public void onAnimalAdded(double time, MapInfo map, List<AnimalInfo> animals, AnimalInfo a) {
-		// TODO Auto-generated method stub
+		SwingUtilities.invokeLater(()->{
+			viewer.update(animals, time);
+		});
 		
 	}
 
 	@Override
 	public void onRegionSet(int row, int col, MapInfo map, RegionInfo r) {
-		// TODO Auto-generated method stub
+		//no necesita actualizacion inmediata
 		
 	}
 
 	@Override
 	public void onAdvance(double time, MapInfo map, List<AnimalInfo> animals, double dt) {
-		// TODO Auto-generated method stub
+		SwingUtilities.invokeLater(()->{
+			viewer.update(animals,time);
+		});
+		
 		
 	}
 	

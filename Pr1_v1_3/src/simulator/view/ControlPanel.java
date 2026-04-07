@@ -33,7 +33,7 @@ class ControlPanel extends JPanel {
 
 	  private JToolBar toolaBar;  
 	  private JFileChooser fc;  
-	  private boolean stopped = true;
+	  private boolean stopped = false;
 	  private JButton quitButton;
 	  private JButton loadDataButton;
 	  private JButton newVisorButton;
@@ -73,7 +73,7 @@ class ControlPanel extends JPanel {
 	                JSONObject conf = new JSONObject(new JSONTokener(new FileInputStream(file)));
 	                
 	                this.ctrl.reset(conf.getInt("cols"), conf.getInt("rows"),
-	                                conf.getInt("width"), conf.getInt("height"));
+	                		conf.getInt("width"), conf.getInt("height"));
 	                this.ctrl.loadData(conf);
 	            } catch (Exception ex) {
 	                ViewUtils.showErrorMsg(ex.getMessage());
@@ -107,7 +107,7 @@ class ControlPanel extends JPanel {
 	            this.stopped = false;
 	            enableButtons(false);
 	            double dt = Double.parseDouble(timeField.getText());
-	            int steps = (int)(double) spinner.getValue();
+	            int steps = (int) spinner.getValue();
 	            runSim(steps, dt);
 	        } catch (Exception ex) {
 	            ViewUtils.showErrorMsg(ex.getMessage());
@@ -127,9 +127,7 @@ class ControlPanel extends JPanel {
 	    //Spinner
 	    JLabel stepsLb = new JLabel("Steps:");
 	    this.toolaBar.add(stepsLb);
-	    this.spinner = new JSpinner(new SpinnerNumberModel((double)Main.DEFAULT_TIME, 1.0, 100000.0, 0.1));
-	    JSpinner.NumberEditor editor = new JSpinner.NumberEditor(this.spinner, "0.000");
-	    this.spinner.setEditor(editor);
+	    this.spinner = new JSpinner(new SpinnerNumberModel(10000, 1, 100000, 100));
 	    this.spinner.setPreferredSize(new Dimension(100, 50));
 	    this.spinner.setMaximumSize(new Dimension(100, 50));
 	    this.spinner.setToolTipText("Simulation steps to run: 1-100000");  
@@ -163,24 +161,20 @@ class ControlPanel extends JPanel {
 
 	  }   
 	  
-	  private void runSim(int n, double dt) {  
-//		  for (int i = 0; i < n; i++) {
-//			this.ctrl.advance(dt);
-//		}
-		  
-		    if (n > 0 && !this.stopped) {  
-		        try {  
-		            this.ctrl.advance(dt);  
-		            SwingUtilities.invokeLater(() -> runSim(n - 1, dt));  
-		        } catch (Exception e) {  
-		            ViewUtils.showErrorMsg(e.getMessage());
-		            enableButtons(true);
-		            this.stopped = true;  
-		        }  
-		    } else {  
-		        enableButtons(true);
-		        this.stopped = true;  
-		    }  
+	  private void runSim(int n, double dt) {  		  
+	    if (n > 0 && !this.stopped) {  
+	        try {  
+	            this.ctrl.advance(dt);  
+	            SwingUtilities.invokeLater(() -> runSim(n - 1, dt));  
+	        } catch (Exception e) {  
+	            ViewUtils.showErrorMsg(e.getMessage());
+	            enableButtons(true);
+	            this.stopped = true;  
+	        }  
+	    } else {  
+	        enableButtons(true);
+	        this.stopped = true;  
+	    }  
 		}
 
 		private void enableButtons(boolean enable) {

@@ -28,7 +28,6 @@ public class StatusBar extends JPanel implements EcoSysObserver {
 	
 	StatusBar(Controller ctrl){
 		initGUI();
-		//registrar this como observador 
 		ctrl.addObserver(this);
 	}
 	

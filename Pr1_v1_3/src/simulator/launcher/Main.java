@@ -70,7 +70,8 @@ public class Main {
 	private static String outFile = null;
 	private static boolean simpleViewer = false;
 
-	private static ExecMode mode = ExecMode.GUI;
+	private static ExecMode mode;
+	private static ExecMode defaultMode = ExecMode.GUI;
 
 	public static Factory<Animal> animalsFactory;
 	public static Factory<Region> regionsFactory;
@@ -88,6 +89,7 @@ public class Main {
 			parseDeltaTimeOption(line);
 			parseOutFileOption(line);
 			parseSimpleViewerOption(line);
+			parseExecutionModeOption(line);
 
 			String[] remaining = line.getArgs();
 			if (remaining.length > 0) {
@@ -118,10 +120,22 @@ public class Main {
 
 		// input file
 		cmdLineOptions.addOption(Option.builder("i").longOpt("input").hasArg().desc("A configuration file.").build());
+		
+		//mode
+		String modeValues = "";
+		for (ExecMode m : ExecMode.values()) {
+			if (modeValues.length() > 0) {
+				modeValues = modeValues + ", ";
+			}
+			modeValues = modeValues + "'" + m.getTag() + "' (" + m.getDesc() + ")";
+		}
+		
+		cmdLineOptions.addOption(Option.builder("m").longOpt("mode").hasArg().desc("Execution Mode. Possible values: "
+				+ modeValues + ". Default value: '" + defaultMode.getTag() + "'.").build());
 
 		// output file
 		cmdLineOptions.addOption(
-				Option.builder("o").longOpt("output").hasArg().desc("Output file, where output is written.").build());
+				Option.builder("o").longOpt("output").hasArg().desc("A file where output is written (only for BATCH mode).").build());
 
 		// simple viewer
 		cmdLineOptions.addOption(
@@ -129,7 +143,7 @@ public class Main {
 
 		// steps
 		cmdLineOptions.addOption(Option.builder("t").longOpt("time").hasArg().desc(
-				"A real number representing the total simulation time in seconds. Default value: " + DEFAULT_TIME + ".")
+				"A real number representing the total simulation time in seconds. Default value: " + DEFAULT_TIME + ". (only for BATCH mode).")
 				.build());
 
 		return cmdLineOptions;
@@ -164,8 +178,11 @@ public class Main {
 		simpleViewer = line.hasOption("sv");
 	}
 
-	private static void parseOutFileOption(CommandLine line) {
+	private static void parseOutFileOption(CommandLine line) throws ParseException {		
 		outFile = line.getOptionValue("o");
+		if (mode == ExecMode.BATCH && outFile == null) {
+			throw new ParseException("In batch mode an output configuration file is required");
+		}
 
 	}
 
@@ -178,6 +195,19 @@ public class Main {
 			throw new ParseException("Invalid value for delta time: " + dt);
 		}
 
+	}
+	
+	private static void parseExecutionModeOption(CommandLine line) throws ParseException {
+		String mod = line.getOptionValue("m", defaultMode.getTag());
+		for (ExecMode m : ExecMode.values()) {
+			if (mod.equals(m.getTag())) {
+				mode = m;
+				break;
+			}
+		}
+		if (mode == null) {
+			throw new ParseException("invalid mode: " + mod);
+		}	
 	}
 
 	private static void initFactories() {
@@ -220,7 +250,6 @@ public class Main {
 
 		con.run(time, deltaTime, simpleViewer, os);
 		
-		//si el usurio ha especificado un fichero de salida lo cerramos
 		if(os != System.out)
 			os.close();
 	}

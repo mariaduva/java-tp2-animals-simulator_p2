@@ -160,7 +160,7 @@ public class MapViewer extends AbstractMapViewer {
 		Graphics2D gr = (Graphics2D) g;
 		gr.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		gr.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-
+		
 		// Cambiar el font para dibujar texto.
 		//
 		// Change the font to be used when drawing text.

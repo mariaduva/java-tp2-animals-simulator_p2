@@ -21,8 +21,8 @@ public class MapWindow extends JFrame implements EcoSysObserver {
 
 	private static final long serialVersionUID = 1L;
 	private Controller ctrl;  
-	  private AbstractMapViewer viewer;  
-	  private Frame parent;
+	private AbstractMapViewer viewer;  
+	private Frame parent;
 
 	  MapWindow(Frame parent, Controller ctrl) {  
 	    super("[MAP VIEWER]");  
@@ -36,14 +36,17 @@ public class MapWindow extends JFrame implements EcoSysObserver {
 	    JPanel mainPanel = new JPanel(new BorderLayout());  
 	    // TODO poner contentPane como mainPanel
 	    setContentPane(mainPanel);
+	    
 
 	    // TODO crear el viewer y añadirlo a mainPanel (en el centro)
+	    
 	    this.viewer=new MapViewer();
 	    mainPanel.add(viewer,BorderLayout.CENTER);
 
 	    // TODO en el método windowClosing, eliminar ‘MapWindow.this’ de los
 	    //      observadores
 	    //addWindowListener(new WindowListener() { ... });
+	    
 	    addWindowListener(new WindowAdapter(){
 	    	@Override
 	    	public void windowClosing(WindowEvent e) {
@@ -76,6 +79,7 @@ public class MapWindow extends JFrame implements EcoSysObserver {
 	public void onReset(double time, MapInfo map, List<AnimalInfo> animals) {
 		SwingUtilities.invokeLater(()->{
 			viewer.reset(time, map, animals);
+			pack();
 		});
 		
 	}
@@ -84,6 +88,7 @@ public class MapWindow extends JFrame implements EcoSysObserver {
 	public void onAnimalAdded(double time, MapInfo map, List<AnimalInfo> animals, AnimalInfo a) {
 		SwingUtilities.invokeLater(()->{
 			viewer.update(animals, time);
+			pack();
 		});
 		
 	}
@@ -99,7 +104,6 @@ public class MapWindow extends JFrame implements EcoSysObserver {
 		SwingUtilities.invokeLater(()->{
 			viewer.update(animals,time);
 		});
-		
 		
 	}
 	

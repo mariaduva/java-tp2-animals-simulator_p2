@@ -3,7 +3,7 @@ package simulator.view;
 import simulator.model.Animal;
 import simulator.model.AnimalInfo;
 import simulator.model.MapInfo;
-import simulator.model.State;
+import simulator.model.State; 
 
 import java.awt.*;
 import java.awt.event.KeyAdapter;
@@ -11,65 +11,32 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Rectangle2D;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
-/*
- * An incomplete version of  the map viewer, to be completed by students.
- */
+//import javax.smartcardio.CardTerminals.State;
+
+
 
 @SuppressWarnings("serial")
 public class MapViewer extends AbstractMapViewer {
 
-	// Anchura/altura de la simulación -- se supone que siempre van a ser 
-	// iguales al tamaño del componente
-	//
-	// Width/height of the simulation -- they will always be equal to the size
-	// of the component
-	//
-	private int width;
-	private int height;
-
-	// Número de filas/columnas de la simulación (regiones)
-	//
-	// Number of rows/cols of the simulation (regions) 
-	//
-	private int rows;
-	private int cols;
-
-	// Anchura/altura de una región
-	//
-	// Width/height of a region
-	//
-	int rWidth;
-	int rHeight;
-
-	// Mostramos sólo animales con este estado. Los posibles valores de currState
-	// son null, y los valores de Animal.State.values(). Si es null mostramos todo.
-	//
-	// We show the animals that have this state. The possible values of currSrare
-	// are: null and the values returned by Animal.State.values(). If it is null we
-	// show all animals.
-	//
 	
-	State currState;
-
-	// En estos atributos guardamos la lista de animales y el tiempo que hemos
-	// recibido la última vez para dibujarlos.
-	//
-	// The value of these attributes are the list of animals and the time that we
-	// have received in the notification (those will be shown).
-	//
+	
+	private int width, height,rows, cols, rWidth,rHeight;
 	volatile private Collection<AnimalInfo> objs;
 	volatile private Double time;
+	
+	private State currState;
+	private boolean showHelp;
 
-	// Una clase auxilar para almacenar información sobre una especie.
-	//
-	// An auxiliary class to store information about species.
-	//
+
+	
 	private static class SpeciesInfo {
 		private Integer count;
 		private Color color;
@@ -80,29 +47,24 @@ public class MapViewer extends AbstractMapViewer {
 		}
 	}
 
-	// Un mapa para la información sobre las especies.
-	// 
-	// A map with the information for each species.
-	//  
-	Map<String, SpeciesInfo> kindsInfo = new HashMap<>();
+	private Map<String, SpeciesInfo> kindsInfo = new LinkedHashMap<>();
 
-	// El font que usamos para dibujar texto.
-	//
-	// The font to be used for drawing text.
-	//
+	
 	private Font textFont = new Font("Arial", Font.BOLD, 12);
 
-	// Indica si mostramos el texto la ayuda o no.
-	//
-	// Indicates if the 'help' information is visible or hidden.
-	//
-	private boolean showHelp;
+
 
 	public MapViewer() {
 		initGUI();
 	}
 
 	private void initGUI() {
+		this.objs= new ArrayList<>();
+		this.time=0.0;
+		this.currState=null;
+		this.showHelp=true;
+		
+		setFocusable(true);
 
 		addKeyListener(new KeyAdapter() {
 			@Override
@@ -113,16 +75,18 @@ public class MapViewer extends AbstractMapViewer {
 					repaint();
 					break;
 				case 's':
-					// TODO Cambiar currState al siguiente (de manera circular). Después de null
-					//      viene el primero de Animal.State.values() y después del último viene null.
-					//
-					//      Change currState to the next option (in a circular way). After null
-					//      comes the first element of Animal.State.values(), and after the last of 
-					//      these values comes null.
-					//
+					if(currState==null) {
+						currState=State.values()[0];
+					}else {
+						int nextOrdinal= currState.ordinal()+1;
+					currState=(nextOrdinal <State.values().length)?State.values()[nextOrdinal]:null;
+					}
+					break;
+				
+				}	
+					
 					repaint();
-				default:
-				}
+			
 			}
 
 		});
@@ -140,16 +104,8 @@ public class MapViewer extends AbstractMapViewer {
 			}
 		});
 
-		// Por defecto mostramos todos los animales.
-		//
-		// By default, we show all animals.
-		//
+		
 		currState = null;
-
-		// Por defecto mostramos el texto de ayuda.
-		//
-		// By default, the 'help' message is visible.
-		//
 		showHelp = true;
 	}
 
@@ -162,114 +118,135 @@ public class MapViewer extends AbstractMapViewer {
 		gr.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 
 		// Cambiar el font para dibujar texto.
-		//
-		// Change the font to be used when drawing text.
-		//
+		
 		g.setFont(textFont);
 
 		// Dibujar fondo blanco.
-		//
-		// Draw a white background.
-		//
-		gr.setBackground(Color.WHITE);
-		gr.clearRect(0, 0, width, height);
+		
+		gr.setColor(Color.WHITE);
+	//	gr.clearRect(0, 0, width, height);
+		gr.fillRect(0, 0, getWidth(), getHeight());
 
 		// Dibujar los animales, el tiempo, informacion sobre los especie, etc.
-		//
-		// Draw the animals, the time, species information. etc.
-		//
+		
 		if (objs != null)
 			drawObjects(gr, objs, time);
-
-		// TODO Mostrar el texto de ayuda si showHelp es true. El texto a mostrar es el
-		//      siguiente (en 2 líneas):
-		//
-		//      Show a 'help' text if  showHwlp is true. The text should be the following
-		//      in two separated lines:
-		//
-		// h: toggle help
-		// s: show animals of a specific state
+		
+		//Mostrar texto de ayuda si showHelp es true
+		if(showHelp) {
+			gr.setColor(Color.RED);
+			gr.drawString("h: toggle help", 10,20);
+			gr.drawString("s: show animals of a specific state", 10,35);
+		}
 
 	}
 
-	private boolean visible(AnimalInfo a) {
-		// TODO Devolver true si el animal es visible, es decir si currState es null o
-		//      su estado es igual a currState.
-		//
-		//      return true of the animal is visible, i.e., currState is null or its
-		//      state is equal to currState.
-		//
-		return true;
-	}
+/*	private boolean visible(AnimalInfo a) {
+		boolean result = currState == null || a.getState()== currState;
+		
+		return result;
+	}*/
 
 	private void drawObjects(Graphics2D g, Collection<AnimalInfo> animals, Double time) {
 
-		// TODO Dibujar el grid de regiones.
-		//
-		//      Draw a grid of regions.
-		//
+		if(cols >0 && rows >0) {
+			g.setColor(new Color(230,230,230));
+		//	g.setStroke(new BasicStroke(1f));
 		
 		
-		// Dibujar los animales.
-		//
-		// Draw the animals
-		//
+		for(int i=1; i< cols; i++) {
+			g.drawLine(i* rWidth, 0, i * rWidth, height);
+		}
+		for(int j=1; j<rows; j++) {
+			g.drawLine(0, j* rHeight, width, j*rHeight);
+		}
+		
+		//Resetea contadores de especies
+		for(SpeciesInfo si: kindsInfo.values()) {
+			si.count=0;
+		}
+		}
+		
+		// dibuja animal
+		
 		for (AnimalInfo a : animals) {
-
-			// Si no es visible saltamos la iteración.
-			//
-			// If the animal is not visible, we skip to the next iteration. 
-			//
-			if (!visible(a))
-				continue;
-
-			// La información sobre la especie de 'a'.
-			//
-			// Information of the species of 'a'
-			//
+			String gCode=a.getGeneticCode();
+			
+			if(!kindsInfo.containsKey(gCode)) {
+				kindsInfo.put(gCode,  new SpeciesInfo(ViewUtils.getColor(gCode)));
+			}
+			
+		if(currState== null || a.getState()==currState) {
+			kindsInfo.get(gCode).count++;
+			
+			g.setColor(kindsInfo.get(gCode).color);
+			int size= (int) Math.round(a.getAge())+4;
+			int x= (int) a.getPosition().getX()- size/2;
+			int y= (int) a.getPosition().getY()-size/2;
+			g.fillRoundRect(x, y, size, size, 3, 3);
+			
+		}
+		}
+			
+			
+		/*	
 			SpeciesInfo speciesInfo = kindsInfo.get(a.getGeneticCode());
 
-			// TODO Si espInfo es null, añade una entrada correspondiente al mapa. Para el
-			//      color usa ViewUtils.getColor(a.getGeneticCode()).
-			//
-			//      If espInfo is null, add a corresponding entry to the map. For the color
-			//      use ViewUtils.getColor(a.getGeneticCode()).
+			if(speciesInfo== null) {
+				Color color;
+				if(a.getGeneticCode().equals("Wolf")) {
+					color = new Color(0,51,102);
+				}else if(a.getGeneticCode().equals("Sheep")) {
+					color= new Color(188,110,50);
+				}else {
+					color=Color.GRAY;
+				}
+				speciesInfo=new SpeciesInfo(color);
+				kindsInfo.put(a.getGeneticCode(), speciesInfo);
 			
+		}
+			speciesInfo.count++;
 			
-			// TODO Incrementar el contador de la especie (es decir el contador dentro de
-			//      speciesInfo).
-			//
-			//      Increment the counter of the species (i.e., the one inside speciesInfo).
-
-			// TODO Dibujar el animal en la posicion correspondiente, usando el color
-			//      speciesInfo.color. Su tamaño tiene que ser relativo a su edad, por ejemplo
-			// 	    edad/2+2. Se puede dibujar usando fillRoundRect, fillRect o fillOval.
-			//
-			//      Draw the animal at the corresponding position, using the color 
-			//      speciesInfo.color. Its size should be relative to the animal's age, e.g.,
-			//      age/2+2. For drawing you can use fillRoundRect, fillRect or fillOval.
+			g.setColor(speciesInfo.color);
+			int size= (int) Math.round(a.getAge())+4;
+			int x= (int) a.getPosition().getX()- size/2;
+			int y= (int) a.getPosition().getY()-size/2;
+			g.fillRoundRect(x, y, size, size, 3, 3);
 		}
-
-		// TODO Dibujar la etiqueta del estado visible, usando currState.toString(), si no 
-		//      es null.
-		//
-		//      Draw the tag of the visible state, using currState.toString(), if it is not null.
+		*/
+		int x=10;
+		int y=height-15;
 		
+		FontMetrics fm = g.getFontMetrics();
+		int rectHeight=fm.getAscent()+fm.getDescent();
 		
-		// TODO Dibujar la etiqueta del tiempo. Para escribir solo 3 decimales puede
-		//      usar String.format("%.3f", time).
-		//
-		//      Draw the time. To use only 3 decimals you can use String.format("%.3f", time).
+		//ESTADO
 		
-		
-		// TODO Dibujar la información de todas la especies. Al final de la iteración
-		//      poner el contador de la especie correspondiente a 0 (para resetear el cuento)
-		//
-		//      Draw the information of each species. At the end of the iteration, reset the 
-		//      species count.
-		//
-		for (Entry<String, SpeciesInfo> e : kindsInfo.entrySet()) {
+		if(currState != null) {
+			g.setColor(Color.BLUE);
+			drawStringWithRect(g,x,y,"State: "+ currState);
+			y-=rectHeight;
 		}
+		
+		//TIEMPO
+		
+		g.setColor(Color.MAGENTA);
+		drawStringWithRect(g, x,y,String.format("Time: %.3f",time));	
+		y-=rectHeight;
+
+		
+	//ESPECIES
+		for(Entry<String, SpeciesInfo> e: kindsInfo.entrySet()) {
+				g.setColor(e.getValue().color);
+				String text= String.format("%-7s: %d", e.getKey(), e.getValue().count);
+				drawStringWithRect(g,x,y,text);
+				y-=rectHeight;
+			
+		}
+		
+		
+
+		
 	}
 
 	// Un método que dibujar un texto con un rectángulo.
@@ -277,39 +254,33 @@ public class MapViewer extends AbstractMapViewer {
 	// A method for drawing a text with a rectangular border.
 	//
 	void drawStringWithRect(Graphics2D g, int x, int y, String s) {
-		Rectangle2D rect = g.getFontMetrics().getStringBounds(s, g);
+		FontMetrics fm=g.getFontMetrics();
+		Rectangle2D rect = fm.getStringBounds(s, g);
 		g.drawString(s, x, y);
-		g.drawRect(x - 1, y - (int) rect.getHeight(), (int) rect.getWidth() + 1, (int) rect.getHeight() + 5);
+		g.drawRect(x - 2, y - fm.getAscent(), (int) rect.getWidth() + 4, fm.getAscent()+ fm.getDescent());
+		
 	}
 
 	@Override
 	public void update(List<AnimalInfo> objs, Double time) {
-		// TODO Almacenar objs y time en los atributos correspondientes y llamar a
-		//      repaint() para redibujar el componente.
-		//
-		//      Store objs and time in the corresponding fields, and call repaint() to
-		//      redraw the component.
+		this.objs=objs;
+		this.time=time;
+		repaint();
 	}
 
 	@Override
 	public void reset(double time, MapInfo map, List<AnimalInfo> animals) {
-		// TODO Actualizar los atributos width, height, cols, rows, etc.
-		//
-		//      Update the fields width, height, cols, rows, etc.
-
-		// Esto cambia el tamaño del componente, y así cambia el tamaño de la ventana
-		// porque en MapWindow llamamos a pack() después de llamar a reset.
-		//
-		// This line changes the size of the component, and thus the size of the window
-		// because MapWindow calls pack() after calling reset().
-		//
+		this.width=map.getWidth();
+		this.height=map.getHeight();
+		this.cols=map.getCols();
+		this.rows=map.getRows();
+		this.rWidth=map.getRegionWidth();
+		this.rHeight=map.getRegionHeight();
+		
+		
 		setPreferredSize(new Dimension(map.getWidth(), map.getHeight()));
-
-		// Dibuja el estado.
-		//
-		// Draw the state.
-		//
 		update(animals, time);
 	}
 
 }
+

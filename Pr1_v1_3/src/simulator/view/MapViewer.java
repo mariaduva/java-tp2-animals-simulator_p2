@@ -243,16 +243,12 @@ public class MapViewer extends AbstractMapViewer {
 				y-=rectHeight;
 			
 		}
-		
-		
 
 		
 	}
 
 	// Un método que dibujar un texto con un rectángulo.
-	//
-	// A method for drawing a text with a rectangular border.
-	//
+	
 	void drawStringWithRect(Graphics2D g, int x, int y, String s) {
 		FontMetrics fm=g.getFontMetrics();
 		Rectangle2D rect = fm.getStringBounds(s, g);

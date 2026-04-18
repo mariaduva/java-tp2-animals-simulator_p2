@@ -25,54 +25,7 @@ public class Controller {
 		this.sim = sim;
 	}
 
-	/*public void loadData(JSONObject data) {
-		if (data.has("regions")) {
 
-			JSONArray regionsArray = data.getJSONArray("regions");
-
-			// Recorrer cada especificacion de region
-			for (int i = 0; i < regionsArray.length(); i++) {
-				JSONObject regionData = regionsArray.getJSONObject(i);
-
-				// Extraer rango de filas [rf,rt]
-				JSONArray rowRange = regionData.getJSONArray("row");
-				int rf = rowRange.getInt(0);
-				int rt = rowRange.getInt(1);
-
-				// Extraer rango de columnas [cf,ct]
-				JSONArray colRange = regionData.getJSONArray("col");
-				int cf = colRange.getInt(0);
-				int ct = colRange.getInt(1);
-
-				// Extraer especificacion de la region
-				JSONObject spec = regionData.getJSONObject("spec");
-
-				// Bucle anidado para cubrir todo el rango
-				for (int r = rf; r <= rt; r++) {
-					for (int c = cf; c <= ct; c++) {
-						this.sim.setRegion(r, c, spec);
-					}
-				}
-			}
-		}
-		
-		//cargar animales 
-		
-		JSONArray animalsArray = data.getJSONArray("animals");
-		
-		for(int i=0; i <animalsArray.length(); i++) {
-			JSONObject animalData= animalsArray.getJSONObject(i);
-			
-			int cantidad =animalData.getInt("amount");
-			JSONObject spec=animalData.getJSONObject("spec");
-			
-			for(int j=0; j<cantidad; j++) {
-				this.sim.addAnimal(spec);
-			}
-		}
-
-	}*/
-	
 	public void loadData (JSONObject data) {
 		//Reseteo el simulador con las dimensiones del JSON
 		

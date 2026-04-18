@@ -6,8 +6,8 @@
 			<attribute name="module" value="true"/>
 		</attributes>
 	</classpathentry>
-	<classpathentry kind="lib" path="/Users/JZ/Downloads/lib/commons-cli-1.4.jar"/>
-	<classpathentry kind="lib" path="/Users/JZ/Downloads/lib/json.jar"/>
-	<classpathentry kind="lib" path="/Users/JZ/Downloads/lib/viewer.jar"/>
+	<classpathentry kind="lib" path="/Users/JZ/Documents/GitHub/java-tp2-animals-simulator_p2/Pr1_v1_3/lib/commons-cli-1.4.jar"/>
+	<classpathentry kind="lib" path="/Users/JZ/Documents/GitHub/java-tp2-animals-simulator_p2/Pr1_v1_3/lib/json.jar"/>
+	<classpathentry kind="lib" path="/Users/JZ/Documents/GitHub/java-tp2-animals-simulator_p2/Pr1_v1_3/lib/viewer.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

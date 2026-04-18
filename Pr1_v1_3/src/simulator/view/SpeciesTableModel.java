@@ -82,6 +82,7 @@ class SpeciesTableModel extends AbstractTableModel implements EcoSysObserver {
 	private void updateData(List<AnimalInfo> animals) {
 	    Map<String, Object[]> temp = new LinkedHashMap<>();
 	    
+	    // metodo ordinal
 	    for (AnimalInfo a : animals) {
 	        String code = a.getGeneticCode();
 	        

@@ -17,23 +17,29 @@ public class RegionsTableModel extends AbstractTableModel implements EcoSysObser
 	private List<RegionData> regionDataList;
 	private List<Diet> diets;
 	private Controller ctrl;
+	
+	// Estructura interna para representar una fila de la tabla
 	private static class RegionData{
-		int row;
-		int col;
-		String regionDesc;
-		MapInfo map;
-		RegionData(int row, int col,RegionInfo r, MapInfo map){
+		final int row;
+		final int col;
+		final String regionDesc;
+		final RegionInfo r;
+		
+		
+		
+		RegionData(int row, int col,RegionInfo r){
 			this.row=row;
 			this.col=col;
 			this.regionDesc= r.toString();
-			this.map=map;
+			this.r=r;
 		}
 	}
 	
-	RegionsTableModel(Controller ctrl){
-		this.ctrl= ctrl;
+public RegionsTableModel(Controller ctrl){
+		// extraemos todas las dietas posibles dinamicamente del enum
 		this.regionDataList=new ArrayList<>();
 		this.diets=List.of(Diet.values());
+		
 		ctrl.addObserver(this);
 	}
 	
@@ -60,8 +66,8 @@ public class RegionsTableModel extends AbstractTableModel implements EcoSysObser
 		case 2:
 			return rd.regionDesc;
 		default:
-			int dietIndex= columnIndex-3;
-			Diet diet= diets.get(dietIndex);
+			
+			Diet diet= diets.get(columnIndex -3);
 			return countAnimalsByDiet(rd,diet);
 		}
 	}
@@ -76,33 +82,45 @@ public class RegionsTableModel extends AbstractTableModel implements EcoSysObser
 		case 2:
 			return "Desc.";
 		default:
-			int dietIndex= column - 3;
-			return diets.get(dietIndex).toString();
+			// el nombre de la columna será el nombre de la dieta
+			return diets.get(column-3).toString();
 		}
 	}
 	
 	@Override
 	public Class<?> getColumnClass(int columnIndex){
-		
-		return String.class;
+		//las primeras 3 son descriptivas, el resto son contadores numericos
+		if(columnIndex <3) return String.class;
+		return Integer.class;
 	}
 	
 	private int countAnimalsByDiet(RegionData rd, Diet diet) {
-		return 0;
+		int count =0;
+		if(rd.r != null) {
+			//accedemos a la lista de animales de la region de forma generica
+			for(AnimalInfo a: rd.r.getAnimalsInfo()) {
+				if(a.getDiet()==diet) {
+					count++;
+				}
+			}
+		}
+		return count;
 	}
 	
 	private void updateData(MapInfo map) {
 		regionDataList.clear();
 		
-		//iterar sobre todas las regiones usando el iterador de mapinfo
+		//iterar sobre el MapInfo usando su propio iterador (que devuelve MapInfo.RegionData)
 		for(MapInfo.RegionData rd:map) {
 			regionDataList.add(new RegionData(
 				rd.row(),
 				rd.col(),
-				rd.r(),
-				map
-			));
+				rd.r()
+				
+				));
+				
 		}
+		//notificamos a la JTable que los datos han cambiado para que se refresque
 		fireTableDataChanged();
 	}
 	

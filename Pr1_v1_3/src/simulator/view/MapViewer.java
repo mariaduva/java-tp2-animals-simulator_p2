@@ -83,8 +83,7 @@ public class MapViewer extends AbstractMapViewer {
 					}
 					break;
 				
-				}	
-					
+				}					
 					repaint();
 			
 			}
@@ -141,11 +140,6 @@ public class MapViewer extends AbstractMapViewer {
 
 	}
 
-/*	private boolean visible(AnimalInfo a) {
-		boolean result = currState == null || a.getState()== currState;
-		
-		return result;
-	}*/
 
 	private void drawObjects(Graphics2D g, Collection<AnimalInfo> animals, Double time) {
 

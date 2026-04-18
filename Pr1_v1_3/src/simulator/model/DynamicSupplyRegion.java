@@ -3,7 +3,7 @@ package simulator.model;
 import simulator.misc.Utils;
 
 public class DynamicSupplyRegion extends Region {
-	final static String DYNAMIC_REGION_NAME = "Dynamic";
+	final static String DYNAMIC_REGION_NAME = "dynamic";
 
 
 	private double food;

@@ -58,7 +58,7 @@ public class SheepBuilder extends Builder<Animal> {
 				double yMax = yRange.getDouble(1);
 
 				double randomX = Utils.RAND.nextDouble(xMin, xMax);
-				double randomY = Utils.RAND.nextDouble(yMax - yMin);
+				double randomY = Utils.RAND.nextDouble(yMax, yMin);
 
 				pos = new Vector2D(randomX, randomY);
 			}

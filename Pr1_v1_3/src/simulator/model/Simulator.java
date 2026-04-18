@@ -16,22 +16,21 @@ public class Simulator implements JSONable, Observable<EcoSysObserver> {
 	private RegionManager rgnManager;
 	private List<Animal> listAnimals;
 	private double time;
-	
+
 	private List<EcoSysObserver> observers = new ArrayList<>();
 
 	public Simulator(int cols, int rows, int width, int height, Factory<Animal> animalsFactory,
 			Factory<Region> regionsFactory) {
-		
-		if(cols <=0 || rows <=0 || width <=0 || height <=0)
+
+		if (cols <= 0 || rows <= 0 || width <= 0 || height <= 0)
 			throw new IllegalArgumentException("Dimensiones deben ser positivas");
-		
-		if(animalsFactory ==null)
+
+		if (animalsFactory == null)
 			throw new IllegalArgumentException("La factoria de animales no puede ser nula");
-		
-		if(regionsFactory ==null) 
+
+		if (regionsFactory == null)
 			throw new IllegalArgumentException("La factoria de regiones no puede ser nula");
-		
-		
+
 		this.animalsFactory = animalsFactory;
 		this.regionsFactory = regionsFactory;
 
@@ -49,14 +48,13 @@ public class Simulator implements JSONable, Observable<EcoSysObserver> {
 	public void setRegion(int row, int col, JSONObject rJson) {
 		Region r = regionsFactory.createInstance(rJson);
 		setRegion(row, col, r);
-		
+
 		notifyOnRegionSet(row, col, r);
 	}
 
 	private void notifyOnRegionSet(int row, int col, Region r) {
-		List<AnimalInfo> animals = new ArrayList<>(this.listAnimals);
-	    for (EcoSysObserver o : observers)
-	        o.onRegionSet(row, col, rgnManager, r);
+		for (EcoSysObserver o : observers)
+			o.onRegionSet(row, col, rgnManager, r);
 	}
 
 	private void addAnimal(Animal a) {
@@ -67,15 +65,15 @@ public class Simulator implements JSONable, Observable<EcoSysObserver> {
 	public void addAnimal(JSONObject aJson) {
 		Animal newAnimal = animalsFactory.createInstance(aJson);
 		addAnimal(newAnimal);
-		
+
 		notifyOnAddedAnimal(newAnimal);
 	}
 
 	private void notifyOnAddedAnimal(Animal newAnimal) {
 		List<AnimalInfo> animals = new ArrayList<>(this.listAnimals);
-	    for (EcoSysObserver o : observers)
-	        o.onAnimalAdded(this.time, this.rgnManager, animals, newAnimal);
-		
+		for (EcoSysObserver o : observers)
+			o.onAnimalAdded(this.time, this.rgnManager, animals, newAnimal);
+
 	}
 
 	public MapInfo getMapInfo() {
@@ -120,14 +118,14 @@ public class Simulator implements JSONable, Observable<EcoSysObserver> {
 		for (Animal baby : babies) {
 			addAnimal(baby);
 		}
-		
+
 		notifyOnAdvance(dt);
 	}
 
 	private void notifyOnAdvance(double dt) {
 		List<AnimalInfo> animals = new ArrayList<>(this.listAnimals);
-	    for (EcoSysObserver o : observers)
-	        o.onAdvance(this.time, this.rgnManager, animals, dt);
+		for (EcoSysObserver o : observers)
+			o.onAdvance(this.time, this.rgnManager, animals, dt);
 	}
 
 	public JSONObject asJSON() {
@@ -138,28 +136,28 @@ public class Simulator implements JSONable, Observable<EcoSysObserver> {
 
 		return js;
 	}
-	
+
 	public void reset(int cols, int rows, int width, int height) {
 		this.listAnimals.clear();
 		this.rgnManager = new RegionManager(cols, rows, width, height);
 		this.time = 0.0;
-		
+
 		notifyOnReset();
 	}
 
 	private void notifyOnReset() {
 		List<AnimalInfo> animals = new ArrayList<>(this.listAnimals);
-	    for (EcoSysObserver o : observers)
-	        o.onReset(this.time, this.rgnManager, animals);
+		for (EcoSysObserver o : observers)
+			o.onReset(this.time, this.rgnManager, animals);
 	}
 
 	@Override
 	public void addObserver(EcoSysObserver o) {
 		if (!observers.contains(o))
-	        observers.add(o);
-	    
-	    o.onRegister(this.time, this.rgnManager, new ArrayList<>(this.listAnimals));
-		
+			observers.add(o);
+
+		o.onRegister(this.time, this.rgnManager, new ArrayList<>(this.listAnimals));
+
 	}
 
 	@Override

@@ -12,69 +12,67 @@ import simulator.model.EcoSysObserver;
 import simulator.model.MapInfo;
 import simulator.model.RegionInfo;
 
-public class RegionsTableModel extends AbstractTableModel implements EcoSysObserver{
-	
+public class RegionsTableModel extends AbstractTableModel implements EcoSysObserver {
+
+	private static final long serialVersionUID = 1L;
 	private List<RegionData> regionDataList;
 	private List<Diet> diets;
-	private Controller ctrl;
-	
+
 	// Estructura interna para representar una fila de la tabla
-	private static class RegionData{
+	private static class RegionData {
 		final int row;
 		final int col;
 		final String regionDesc;
 		final RegionInfo r;
-		
-		
-		
-		RegionData(int row, int col,RegionInfo r){
-			this.row=row;
-			this.col=col;
-			this.regionDesc= r.toString();
-			this.r=r;
+
+		RegionData(int row, int col, RegionInfo r) {
+			this.row = row;
+			this.col = col;
+			this.regionDesc = r.toString();
+			this.r = r;
 		}
 	}
-	
-public RegionsTableModel(Controller ctrl){
+
+	public RegionsTableModel(Controller ctrl) {
 		// extraemos todas las dietas posibles dinamicamente del enum
-		this.regionDataList=new ArrayList<>();
-		this.diets=List.of(Diet.values());
-		
+		this.regionDataList = new ArrayList<>();
+		this.diets = List.of(Diet.values());
+
 		ctrl.addObserver(this);
 	}
-	
-	@Override 
+
+	@Override
 	public int getRowCount() {
 		return regionDataList.size();
 	}
-	
-	@Override 
+
+	@Override
 	public int getColumnCount() {
-		//columnas : row, col, type y una columna por cada dieta
+		// columnas : row, col, type y una columna por cada dieta
 		return 3 + diets.size();
 	}
-	
+
 	@Override
 	public Object getValueAt(int rowIndex, int columnIndex) {
-		RegionData rd= regionDataList.get(rowIndex);
-		
-		switch(columnIndex) {
+		RegionData rd = regionDataList.get(rowIndex);
+
+		switch (columnIndex) {
 		case 0:
-			return  rd.row;
+			return rd.row;
 		case 1:
 			return rd.col;
 		case 2:
 			return rd.regionDesc;
 		default:
-			
-			Diet diet= diets.get(columnIndex -3);
-			return countAnimalsByDiet(rd,diet);
+
+			Diet diet = diets.get(columnIndex - 3);
+			return countAnimalsByDiet(rd, diet);
 		}
 	}
-	
+
 	@Override
 	public String getColumnName(int column) {
-		switch(column) {
+		switch (column) {
 		case 0:
 			return "Row";
 		case 1:
@@ -83,69 +81,68 @@ public RegionsTableModel(Controller ctrl){
 			return "Desc.";
 		default:
 			// el nombre de la columna será el nombre de la dieta
-			return diets.get(column-3).toString();
+			return diets.get(column - 3).toString();
 		}
 	}
-	
+
 	@Override
-	public Class<?> getColumnClass(int columnIndex){
-		//las primeras 3 son descriptivas, el resto son contadores numericos
-		if(columnIndex <3) return String.class;
+	public Class<?> getColumnClass(int columnIndex) {
+		// las primeras 3 son descriptivas, el resto son contadores numericos
+		if (columnIndex < 3)
+			return String.class;
 		return Integer.class;
 	}
-	
+
 	private int countAnimalsByDiet(RegionData rd, Diet diet) {
-		int count =0;
-		if(rd.r != null) {
-			//accedemos a la lista de animales de la region de forma generica
-			for(AnimalInfo a: rd.r.getAnimalsInfo()) {
-				if(a.getDiet()==diet) {
+		int count = 0;
+		if (rd.r != null) {
+			// accedemos a la lista de animales de la region de forma generica
+			for (AnimalInfo a : rd.r.getAnimalsInfo()) {
+				if (a.getDiet() == diet) {
 					count++;
 				}
 			}
 		}
 		return count;
 	}
-	
+
 	private void updateData(MapInfo map) {
 		regionDataList.clear();
-		
-		//iterar sobre el MapInfo usando su propio iterador (que devuelve MapInfo.RegionData)
-		for(MapInfo.RegionData rd:map) {
-			regionDataList.add(new RegionData(
-				rd.row(),
-				rd.col(),
-				rd.r()
-				
-				));
-				
+
+		// iterar sobre el MapInfo usando su propio iterador (que devuelve
+		// MapInfo.RegionData)
+		for (MapInfo.RegionData rd : map) {
+			regionDataList.add(new RegionData(rd.row(), rd.col(), rd.r()
+
+			));
+
 		}
-		//notificamos a la JTable que los datos han cambiado para que se refresque
+		// notificamos a la JTable que los datos han cambiado para que se refresque
 		fireTableDataChanged();
 	}
-	
-	@Override 
-	public void onRegister(double time, MapInfo map, List<AnimalInfo>animals) {
-		updateData(map);
-	}
-	
+
 	@Override
-	public void onReset(double time, MapInfo map, List<AnimalInfo>animals) {
+	public void onRegister(double time, MapInfo map, List<AnimalInfo> animals) {
 		updateData(map);
 	}
-	
+
 	@Override
-	public void onAnimalAdded(double time, MapInfo map, List<AnimalInfo>animals, AnimalInfo a) {
+	public void onReset(double time, MapInfo map, List<AnimalInfo> animals) {
 		updateData(map);
 	}
-	
+
+	@Override
+	public void onAnimalAdded(double time, MapInfo map, List<AnimalInfo> animals, AnimalInfo a) {
+		updateData(map);
+	}
+
 	@Override
 	public void onRegionSet(int row, int col, MapInfo map, RegionInfo r) {
 		updateData(map);
 	}
-	
+
 	@Override
-	public void onAdvance(double time,MapInfo map, List<AnimalInfo>animals, double dt) {
+	public void onAdvance(double time, MapInfo map, List<AnimalInfo> animals, double dt) {
 		updateData(map);
 	}
 

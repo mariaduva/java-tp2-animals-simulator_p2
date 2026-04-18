@@ -91,7 +91,7 @@ class ChangeRegionsDialog extends JDialog implements EcoSysObserver {
         this.regionsModel = new DefaultComboBoxModel<>();
         this.regionsInfo = Main.regionsFactory.getInfo();
         for (JSONObject info : regionsInfo)
-            regionsModel.addElement(info.getString("desc"));
+            regionsModel.addElement(info.getString("type"));
 
         this.regionsCombo = new JComboBox<>(regionsModel);
         this.regionsCombo.addActionListener(e -> updateTable(regionsCombo.getSelectedIndex()));

@@ -1,7 +1,7 @@
 package simulator.view;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -80,7 +80,7 @@ class SpeciesTableModel extends AbstractTableModel implements EcoSysObserver {
 	}
 	
 	private void updateData(List<AnimalInfo> animals) {
-	    Map<String, Object[]> temp = new LinkedHashMap<>();
+	    Map<String, Object[]> temp = new HashMap<>();
 	    
 	    // metodo ordinal
 	    for (AnimalInfo a : animals) {

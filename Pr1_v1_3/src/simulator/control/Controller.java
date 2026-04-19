@@ -25,39 +25,36 @@ public class Controller {
 		this.sim = sim;
 	}
 
+	public void loadData(JSONObject data) {
+		// Reseteo el simulador con las dimensiones del JSON
 
-	public void loadData (JSONObject data) {
-		//Reseteo el simulador con las dimensiones del JSON
-		
-		int width=data.getInt("width");
+		int width = data.getInt("width");
 		int height = data.getInt("height");
 		int cols = data.getInt("cols");
-		int rows =data.getInt("rows");
-		
-		reset (cols, rows,width, height);
-		
-		//cargar regiones 
-		if(data.has("regions")) {
+		int rows = data.getInt("rows");
+
+		reset(cols, rows, width, height);
+
+		// cargar regiones
+		if (data.has("regions")) {
 			setRegions(data);
 		}
-		
-		//cargar animales 
-		
+
+		// cargar animales
+
 		JSONArray animalsArray = data.getJSONArray("animals");
-		
-		for(int i=0; i <animalsArray.length(); i++) {
-			JSONObject animalData= animalsArray.getJSONObject(i);
-			
-			int cantidad =animalData.getInt("amount");
-			JSONObject spec=animalData.getJSONObject("spec");
-			
-			for(int j=0; j<cantidad; j++) {
+
+		for (int i = 0; i < animalsArray.length(); i++) {
+			JSONObject animalData = animalsArray.getJSONObject(i);
+
+			int cantidad = animalData.getInt("amount");
+			JSONObject spec = animalData.getJSONObject("spec");
+
+			for (int j = 0; j < cantidad; j++) {
 				this.sim.addAnimal(spec);
 			}
 		}
 	}
-	
-	
 
 	public void run(double t, double dt, boolean sv, OutputStream out) {
 
@@ -100,48 +97,46 @@ public class Controller {
 					(int) Math.round(a.getAge()) + 2));
 		return ol;
 	}
-	
+
 	public void reset(int cols, int rows, int width, int height) {
 		this.sim.reset(cols, rows, width, height);
 	}
-	
-	public void advance(double dt){
+
+	public void advance(double dt) {
 		sim.advance(dt);
 	}
-	
+
 	public void addObserver(EcoSysObserver o) {
 		sim.addObserver(o);
 	}
-	
+
 	public void removeObserver(EcoSysObserver o) {
 		sim.removeObserver(o);
 	}
-	
+
 	public void setRegions(JSONObject rs) {
-		if(rs.has("regions")) {
+		if (rs.has("regions")) {
 			JSONArray regionsArray = rs.getJSONArray("regions");
-			
-			for(int i=0; i< regionsArray.length(); i++) {
-				JSONObject regionData= regionsArray.getJSONObject(i);
-				
-				JSONArray rowRange= regionData.getJSONArray("row");
-				int rf= rowRange.getInt(0);
-				int rt= rowRange.getInt(1);
-				
-				JSONArray colRange= regionData.getJSONArray("col");
-				int cf= colRange.getInt(0);
-				int ct=colRange.getInt(1);
-				
-				JSONObject spec= regionData.getJSONObject("spec");
-				
-				for (int r= rf; r<= rt; r++) {
-					for(int c=cf; c<=ct; c++) {
+
+			for (int i = 0; i < regionsArray.length(); i++) {
+				JSONObject regionData = regionsArray.getJSONObject(i);
+
+				JSONArray rowRange = regionData.getJSONArray("row");
+				int rf = rowRange.getInt(0);
+				int rt = rowRange.getInt(1);
+
+				JSONArray colRange = regionData.getJSONArray("col");
+				int cf = colRange.getInt(0);
+				int ct = colRange.getInt(1);
+
+				JSONObject spec = regionData.getJSONObject("spec");
+
+				for (int r = rf; r <= rt; r++) {
+					for (int c = cf; c <= ct; c++) {
 						this.sim.setRegion(r, c, spec);
 					}
 				}
 			}
 		}
-		
 	}
-
 }

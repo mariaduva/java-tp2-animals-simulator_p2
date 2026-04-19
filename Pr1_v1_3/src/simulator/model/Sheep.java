@@ -197,10 +197,9 @@ public class Sheep extends Animal {
 		this.mateTarget = null;
 		this.dangerSource = null;
 	}
-	
+
 	private void searchDanger() {
-		List<Animal> carvivores = this.regionMngr.getAnimalsInRange(this,
-				a -> a.getDiet() == Diet.CARNIVORE);
+		List<Animal> carvivores = this.regionMngr.getAnimalsInRange(this, a -> a.getDiet() == Diet.CARNIVORE);
 		this.dangerSource = this.dangerStrategy.select(this, carvivores);
 	}
 

@@ -10,14 +10,13 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Rectangle2D;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-
-//import javax.smartcardio.CardTerminals.State;
 
 @SuppressWarnings("serial")
 public class MapViewer extends AbstractMapViewer {
@@ -74,9 +73,7 @@ public class MapViewer extends AbstractMapViewer {
 
 				}
 				repaint();
-
 			}
-
 		});
 
 		addMouseListener(new MouseAdapter() {
@@ -96,23 +93,18 @@ public class MapViewer extends AbstractMapViewer {
 	@Override
 	protected void paintComponent(Graphics g) {
 		super.paintComponent(g);
-
 		Graphics2D gr = (Graphics2D) g;
 		gr.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		gr.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 
 		// Cambiar el font para dibujar texto.
-
 		g.setFont(textFont);
 
 		// Dibujar fondo blanco.
-
 		gr.setColor(Color.WHITE);
-		// gr.clearRect(0, 0, width, height);
-		gr.fillRect(0, 0, getWidth(), getHeight());
+		gr.clearRect(0, 0, width, height);
 
 		// Dibujar los animales, el tiempo, informacion sobre los especie, etc.
-
 		if (objs != null)
 			drawObjects(gr, objs, time);
 
@@ -122,36 +114,37 @@ public class MapViewer extends AbstractMapViewer {
 			gr.drawString("h: toggle help", 10, 20);
 			gr.drawString("s: show animals of a specific state", 10, 35);
 		}
+	}
 
+	private boolean visible(AnimalInfo a) {
+		if (this.currState == null)
+			return true;
+		else
+			return (this.currState == a.getState());
 	}
 
 	private void drawObjects(Graphics2D g, Collection<AnimalInfo> animals, Double time) {
+		// dibuja region
+		g.setColor(Color.LIGHT_GRAY);
 
-		if (cols > 0 && rows > 0) {
-			g.setColor(new Color(230, 230, 230));
-			// g.setStroke(new BasicStroke(1f));
+		for (int i = 1; i < cols; i++)
+			g.drawLine(i * rWidth, 0, i * rWidth, height);
 
-			for (int i = 1; i < cols; i++) {
-				g.drawLine(i * rWidth, 0, i * rWidth, height);
-			}
-			for (int j = 1; j < rows; j++) {
-				g.drawLine(0, j * rHeight, width, j * rHeight);
-			}
+		for (int j = 1; j < rows; j++)
+			g.drawLine(0, j * rHeight, width, j * rHeight);
 
-			// Resetea contadores de especies
-			for (SpeciesInfo si : kindsInfo.values()) {
-				si.count = 0;
-			}
-		}
+		for (SpeciesInfo si : kindsInfo.values())
+			si.count = 0;
 
 		// dibuja animal
-
 		for (AnimalInfo a : animals) {
+			if (!this.visible(a))
+				continue;
+
 			String gCode = a.getGeneticCode();
 
-			if (!kindsInfo.containsKey(gCode)) {
+			if (!kindsInfo.containsKey(gCode))
 				kindsInfo.put(gCode, new SpeciesInfo(ViewUtils.getColor(gCode)));
-			}
 
 			if (currState == null || a.getState() == currState) {
 				kindsInfo.get(gCode).count++;
@@ -165,20 +158,6 @@ public class MapViewer extends AbstractMapViewer {
 			}
 		}
 
-		/*
-		 * SpeciesInfo speciesInfo = kindsInfo.get(a.getGeneticCode());
-		 * 
-		 * if(speciesInfo== null) { Color color; if(a.getGeneticCode().equals("Wolf")) {
-		 * color = new Color(0,51,102); }else if(a.getGeneticCode().equals("Sheep")) {
-		 * color= new Color(188,110,50); }else { color=Color.GRAY; } speciesInfo=new
-		 * SpeciesInfo(color); kindsInfo.put(a.getGeneticCode(), speciesInfo);
-		 * 
-		 * } speciesInfo.count++;
-		 * 
-		 * g.setColor(speciesInfo.color); int size= (int) Math.round(a.getAge())+4; int
-		 * x= (int) a.getPosition().getX()- size/2; int y= (int)
-		 * a.getPosition().getY()-size/2; g.fillRoundRect(x, y, size, size, 3, 3); }
-		 */
 		int x = 10;
 		int y = height - 15;
 
@@ -186,7 +165,6 @@ public class MapViewer extends AbstractMapViewer {
 		int rectHeight = fm.getAscent() + fm.getDescent();
 
 		// ESTADO
-
 		if (currState != null) {
 			g.setColor(Color.BLUE);
 			drawStringWithRect(g, x, y, "State: " + currState);
@@ -194,7 +172,6 @@ public class MapViewer extends AbstractMapViewer {
 		}
 
 		// TIEMPO
-
 		g.setColor(Color.MAGENTA);
 		drawStringWithRect(g, x, y, String.format("Time: %.3f", time));
 		y -= rectHeight;
@@ -211,13 +188,11 @@ public class MapViewer extends AbstractMapViewer {
 	}
 
 	// Un método que dibujar un texto con un rectángulo.
-
 	void drawStringWithRect(Graphics2D g, int x, int y, String s) {
 		FontMetrics fm = g.getFontMetrics();
 		Rectangle2D rect = fm.getStringBounds(s, g);
 		g.drawString(s, x, y);
 		g.drawRect(x - 2, y - fm.getAscent(), (int) rect.getWidth() + 4, fm.getAscent() + fm.getDescent());
-
 	}
 
 	@Override

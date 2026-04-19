@@ -60,8 +60,7 @@ public class Main {
 		}
 	}
 
-	//Hay que hacer el default time público??
-	public final static Double DEFAULT_TIME = 10.0;
+	private final static Double DEFAULT_TIME = 10.0;
 	private final static Double DEFAULT_DELTA_TIME = 0.03;
 
 	private static Double time = null;
@@ -103,7 +102,6 @@ public class Main {
 			System.err.println(e.getLocalizedMessage());
 			System.exit(1);
 		}
-
 	}
 
 	private static Options buildOptions() {
@@ -120,8 +118,8 @@ public class Main {
 
 		// input file
 		cmdLineOptions.addOption(Option.builder("i").longOpt("input").hasArg().desc("A configuration file.").build());
-		
-		//mode
+
+		// mode
 		String modeValues = "";
 		for (ExecMode m : ExecMode.values()) {
 			if (modeValues.length() > 0) {
@@ -129,21 +127,23 @@ public class Main {
 			}
 			modeValues = modeValues + "'" + m.getTag() + "' (" + m.getDesc() + ")";
 		}
-		
-		cmdLineOptions.addOption(Option.builder("m").longOpt("mode").hasArg().desc("Execution Mode. Possible values: "
-				+ modeValues + ". Default value: '" + defaultMode.getTag() + "'.").build());
+
+		cmdLineOptions.addOption(Option.builder("m").longOpt("mode").hasArg().desc(
+				"Execution Mode. Possible values: " + modeValues + ". Default value: '" + defaultMode.getTag() + "'.")
+				.build());
 
 		// output file
-		cmdLineOptions.addOption(
-				Option.builder("o").longOpt("output").hasArg().desc("A file where output is written (only for BATCH mode).").build());
+		cmdLineOptions.addOption(Option.builder("o").longOpt("output").hasArg()
+				.desc("A file where output is written (only for BATCH mode).").build());
 
 		// simple viewer
 		cmdLineOptions.addOption(
 				Option.builder("sv").longOpt("simple-viewer").desc("Show the viewer window in console mode.").build());
 
 		// steps
-		cmdLineOptions.addOption(Option.builder("t").longOpt("time").hasArg().desc(
-				"A real number representing the total simulation time in seconds. Default value: " + DEFAULT_TIME + ". (only for BATCH mode).")
+		cmdLineOptions.addOption(Option.builder("t").longOpt("time").hasArg()
+				.desc("A real number representing the total simulation time in seconds. Default value: " + DEFAULT_TIME
+						+ ". (only for BATCH mode).")
 				.build());
 
 		return cmdLineOptions;
@@ -178,7 +178,7 @@ public class Main {
 		simpleViewer = line.hasOption("sv");
 	}
 
-	private static void parseOutFileOption(CommandLine line) throws ParseException {		
+	private static void parseOutFileOption(CommandLine line) throws ParseException {
 		outFile = line.getOptionValue("o");
 		if (mode == ExecMode.BATCH && outFile == null) {
 			throw new ParseException("In batch mode an output configuration file is required");
@@ -196,7 +196,7 @@ public class Main {
 		}
 
 	}
-	
+
 	private static void parseExecutionModeOption(CommandLine line) throws ParseException {
 		String mod = line.getOptionValue("m", defaultMode.getTag());
 		for (ExecMode m : ExecMode.values()) {
@@ -206,8 +206,8 @@ public class Main {
 			}
 		}
 		if (mode == null) {
-			throw new ParseException("invalid mode: " + mod);
-		}	
+			mode = defaultMode;
+		}
 	}
 
 	private static void initFactories() {
@@ -249,30 +249,29 @@ public class Main {
 		OutputStream os = outFile != null ? new FileOutputStream(new File(outFile)) : System.out;
 
 		con.run(time, deltaTime, simpleViewer, os);
-		
-		if(os != System.out)
+
+		if (os != System.out)
 			os.close();
 	}
 
 	private static void startGUIMode() throws Exception {
-	    Simulator sim;
-	    Controller con;
+		Simulator sim;
+		Controller con;
 
-	    if (inFile != null) {
-	        InputStream is = new FileInputStream(new File(inFile));
-	        JSONObject conf = loadJSONFile(is);
-	        sim = new Simulator(conf.getInt("cols"), conf.getInt("rows"),
-	                            conf.getInt("width"), conf.getInt("height"),
-	                            animalsFactory, regionsFactory);
-	        con = new Controller(sim);
-	        con.loadData(conf);
-	    } else {
-	        // valores por defecto
-	        sim = new Simulator(20, 15, 800, 600, animalsFactory, regionsFactory);
-	        con = new Controller(sim);
-	    }
+		if (inFile != null) {
+			InputStream is = new FileInputStream(new File(inFile));
+			JSONObject conf = loadJSONFile(is);
+			sim = new Simulator(conf.getInt("cols"), conf.getInt("rows"), conf.getInt("width"), conf.getInt("height"),
+					animalsFactory, regionsFactory);
+			con = new Controller(sim);
+			con.loadData(conf);
+		} else {
+			// valores por defecto
+			sim = new Simulator(20, 15, 800, 600, animalsFactory, regionsFactory);
+			con = new Controller(sim);
+		}
 
-	    SwingUtilities.invokeAndWait(() -> new MainWindow(con));
+		SwingUtilities.invokeAndWait(() -> new MainWindow(con));
 	}
 
 	private static void start(String[] args) throws Exception {

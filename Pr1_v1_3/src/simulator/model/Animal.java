@@ -33,7 +33,7 @@ public abstract class Animal implements Entity, AnimalInfo {
 	protected SelectionStrategy mateStrategy;
 
 	protected Animal(String geneticCode, Diet diet, double sightRange, double initSpeed, SelectionStrategy mateStrategy,
-			Vector2D pos) {	
+			Vector2D pos) {
 		if (geneticCode == null || geneticCode.isBlank())
 			throw new IllegalArgumentException("geneticCode no puede ser nulo o vacío");
 		if (diet == null)
@@ -217,10 +217,14 @@ public abstract class Animal implements Entity, AnimalInfo {
 
 	// Para ajustar la posición
 	protected Vector2D adjustPos(double x, double y, int width, int height) {
-		while (x >= width) x = (x - width);
-		while (x < 0) x = (x + width);
-		while (y >= height) y = (y - height);
-		while (y < 0) y = (y + height);
+		while (x >= width)
+			x = (x - width);
+		while (x < 0)
+			x = (x + width);
+		while (y >= height)
+			y = (y - height);
+		while (y < 0)
+			y = (y + height);
 
 		return new Vector2D(x, y);
 	}
@@ -228,14 +232,18 @@ public abstract class Animal implements Entity, AnimalInfo {
 	void resetDesire() {
 		this.desire = 0.0;
 	}
-	
+
 	protected void limitEnergyDesire() {
-		if (this.energy > MAX_ENERGY) this.energy = MAX_ENERGY;
-		if (this.energy < 0.0) this.energy = 0.0;
-		if (this.desire > MAX_DESIRE) this.desire = MAX_DESIRE;
-		if (this.desire < 0.0) this.desire = 0.0;
+		if (this.energy > MAX_ENERGY)
+			this.energy = MAX_ENERGY;
+		if (this.energy < 0.0)
+			this.energy = 0.0;
+		if (this.desire > MAX_DESIRE)
+			this.desire = MAX_DESIRE;
+		if (this.desire < 0.0)
+			this.desire = 0.0;
 	}
-	
+
 	protected void moveToDest(double dt) {
 		if (this.pos.distanceTo(this.dest) < COLLISION_RANGE)
 			this.dest = new Vector2D(Utils.RAND.nextDouble() * this.regionMngr.getWidth(),
@@ -245,14 +253,15 @@ public abstract class Animal implements Entity, AnimalInfo {
 
 		this.age += dt;
 	}
-	
-	protected void searchMate() {		
-		List<Animal> mates = this.regionMngr.getAnimalsInRange(this, a-> a.getGeneticCode().equals(this.getGeneticCode()));
+
+	protected void searchMate() {
+		List<Animal> mates = this.regionMngr.getAnimalsInRange(this,
+				a -> a.getGeneticCode().equals(this.getGeneticCode()));
 		this.mateTarget = this.mateStrategy.select(this, mates);
 	}
-	
-	 protected boolean outOfRange(Vector2D pos) {
+
+	protected boolean outOfRange(Vector2D pos) {
 		return pos.getX() < 0 || pos.getX() >= this.regionMngr.getWidth() || pos.getY() < 0
 				|| pos.getY() >= this.regionMngr.getHeight();
-	}	 
+	}
 }

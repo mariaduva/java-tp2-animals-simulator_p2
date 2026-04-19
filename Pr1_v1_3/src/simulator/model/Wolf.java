@@ -30,7 +30,6 @@ public class Wolf extends Animal {
 		super(WOLF_GENETIC_CODE, Diet.CARNIVORE, INIT_SIGHT_WOLF, INIT_SPEED_WOLF, mateStrategy, pos);
 		if (huntingStrategy == null)
 			throw new IllegalArgumentException("La estrategia de caza no puede ser nula");
-		
 
 		this.huntingStrategy = huntingStrategy;
 		this.huntTarget = null;
@@ -47,7 +46,7 @@ public class Wolf extends Animal {
 	public void update(double dt) {
 		if (this.state == State.DEAD)
 			return;
-		
+
 		switch (this.state) {
 		case NORMAL:
 			updateNormal(dt);
@@ -66,7 +65,8 @@ public class Wolf extends Animal {
 
 		// Ajustar si sale del mapa
 		if (outOfRange(this.pos)) {
-			this.pos = adjustPos(this.pos.getX(), this.pos.getY(), this.regionMngr.getWidth(), this.regionMngr.getHeight());
+			this.pos = adjustPos(this.pos.getX(), this.pos.getY(), this.regionMngr.getWidth(),
+					this.regionMngr.getHeight());
 			setState(State.NORMAL);
 		}
 
@@ -76,13 +76,12 @@ public class Wolf extends Animal {
 			return;
 		}
 
-			// Come alimentos disponibles
+		// Come alimentos disponibles
 		if (this.state != State.DEAD) {
 			this.energy += this.regionMngr.getFood(this, dt);
 			this.energy = Math.min(Math.max(this.energy, 0.0), MAX_ENERGY);
 		}
-	
-		
+
 	}
 
 	// ESTADOS
@@ -106,21 +105,21 @@ public class Wolf extends Animal {
 		} else {
 			this.dest = this.huntTarget.getPosition();
 			move(BOOST_FACTOR_WOLF * this.speed * dt * Math.exp((this.energy - MAX_ENERGY) * HUNGER_DECAY_EXP_FACTOR));
-			
+
 			this.age += dt;
 			this.energy -= FOOD_DROP_RATE_WOLF * FOOD_DROP_BOOST_FACTOR_WOLF * dt;
 			this.desire += DESIRE_INCREASE_RATE_WOLF * dt;
 			limitEnergyDesire();
-			
+
 			if (this.pos.distanceTo(this.huntTarget.getPosition()) < CATCH_DISTANCE) {
 				this.huntTarget.setState(State.DEAD);
 				this.huntTarget = null;
-				
-				this.energy += FOOD_EAT_VALUE_WOLF; 
+
+				this.energy += FOOD_EAT_VALUE_WOLF;
 				limitEnergyDesire();
 			}
 		}
-		
+
 		if (this.energy > FOOD_THRSHOLD_WOLF) {
 			if (this.desire < DESIRE_THRESHOLD_WOLF)
 				setState(State.NORMAL);
@@ -129,38 +128,35 @@ public class Wolf extends Animal {
 		}
 	}
 
-	
 	private void updateMate(double dt) {
-		if (this.mateTarget != null && (this.mateTarget.getState() == State.DEAD || this.pos.distanceTo(this.mateTarget.getPosition()) > this.sightRange)) {
+		if (this.mateTarget != null && (this.mateTarget.getState() == State.DEAD
+				|| this.pos.distanceTo(this.mateTarget.getPosition()) > this.sightRange)) {
 			this.mateTarget = null;
 		}
-		
+
 		if (this.mateTarget == null) {
 			searchMate();
 		}
 
 		if (this.mateTarget == null) {
 			moveToDest(dt);
-		}
-		else {
+		} else {
 			this.dest = this.mateTarget.getPosition();
 			move(BOOST_FACTOR_WOLF * this.speed * dt * Math.exp((this.energy - MAX_ENERGY) * HUNGER_DECAY_EXP_FACTOR));
 			this.age += dt;
-	
+
 			this.energy -= FOOD_DROP_RATE_WOLF * FOOD_DROP_BOOST_FACTOR_WOLF * dt;
 			this.desire += DESIRE_INCREASE_RATE_WOLF * dt;
 			limitEnergyDesire();
-	
-			
-			if(this.pos.distanceTo(this.mateTarget.getPosition()) < CATCH_DISTANCE) {
-				this.desire=0.0;
-				this.mateTarget.resetDesire(); 
-		
-	
+
+			if (this.pos.distanceTo(this.mateTarget.getPosition()) < CATCH_DISTANCE) {
+				this.desire = 0.0;
+				this.mateTarget.resetDesire();
+
 				if (this.baby == null && Utils.RAND.nextDouble() < PREGNANT_PROBABILITY_WOLF) {
 					this.baby = new Wolf(this, this.mateTarget);
 				}
-	
+
 				this.energy = Math.max(this.energy - FOOD_DROP_DESIRE_WOLF, 0.0);
 				this.mateTarget = null;
 			}
@@ -199,7 +195,7 @@ public class Wolf extends Animal {
 		this.huntTarget = null;
 		this.mateTarget = null;
 	}
-	
+
 	@Override
 	protected void moveToDest(double dt) {
 		super.moveToDest(dt);
@@ -207,8 +203,7 @@ public class Wolf extends Animal {
 		this.desire += DESIRE_INCREASE_RATE_WOLF * dt;
 		limitEnergyDesire();
 	}
-	
-	
+
 	// METODOS PROPIOS
 	private void searchPrey() {
 		List<Animal> herbivores = this.regionMngr.getAnimalsInRange(this, a -> a.getDiet() == Diet.HERBIVORE);

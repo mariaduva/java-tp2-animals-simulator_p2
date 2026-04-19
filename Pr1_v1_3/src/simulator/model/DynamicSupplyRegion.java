@@ -5,7 +5,6 @@ import simulator.misc.Utils;
 public class DynamicSupplyRegion extends Region {
 	final static String DYNAMIC_REGION_NAME = "dynamic";
 
-
 	private double food;
 	private double growFactor;
 
@@ -26,7 +25,7 @@ public class DynamicSupplyRegion extends Region {
 			return 0.0;
 		}
 
-		int n = (int) this.animalsRegion.stream().filter((animal)-> animal.getDiet()== Diet.HERBIVORE).count();
+		int n = (int) this.animalsRegion.stream().filter((animal) -> animal.getDiet() == Diet.HERBIVORE).count();
 
 		double rgFood = Math.min(this.food, 60.0 * Math.exp(-Math.max(0, n - 5.0) * 2.0) * dt);
 
@@ -43,11 +42,10 @@ public class DynamicSupplyRegion extends Region {
 			this.food += dt * growFactor;
 		}
 	}
-	
+
 	@Override
 	public String toString() {
-		return DYNAMIC_REGION_NAME; 
+		return DYNAMIC_REGION_NAME;
 	}
-
 
 }

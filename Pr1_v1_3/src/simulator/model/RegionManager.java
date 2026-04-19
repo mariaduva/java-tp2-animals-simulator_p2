@@ -46,47 +46,43 @@ public class RegionManager implements AnimalMapView {
 
 		this.animalRegion = new HashMap<>();
 	}
-	
-	@Override 
-	public Iterator<MapInfo.RegionData> iterator(){
+
+	@Override
+	public Iterator<MapInfo.RegionData> iterator() {
 		return new RegionIterator();
 	}
-	
-	//Clase interna para el iterator
-	
-	public class RegionIterator implements Iterator<MapInfo.RegionData>{
-		private int currentRow=0;
-		private int currentCol=0;
-		
+
+	// Clase interna para el iterator
+	public class RegionIterator implements Iterator<MapInfo.RegionData> {
+		private int currentRow = 0;
+		private int currentCol = 0;
+
 		@Override
 		public boolean hasNext() {
-			return currentRow <rows;
+			return currentRow < rows;
 		}
-		
+
 		@Override
-		public MapInfo.RegionData next(){
-			if(!hasNext()) {
+		public MapInfo.RegionData next() {
+			if (!hasNext()) {
 				throw new NoSuchElementException("No hay mas regiones");
 			}
-			
-			//Obtener la region actual
-			Region region=regions[currentRow][currentCol];
-			
-			//Crear el RegionData con la pos y la region 
-			MapInfo.RegionData data= new MapInfo.RegionData(currentRow,currentCol, region);
-			
-			//Avanzar al siguiente elemento
+
+			// Obtener la region actual
+			Region region = regions[currentRow][currentCol];
+
+			// Crear el RegionData con la pos y la region
+			MapInfo.RegionData data = new MapInfo.RegionData(currentRow, currentCol, region);
+
+			// Avanzar al siguiente elemento
 			currentCol++;
-			if(currentCol >= cols) {
-				currentCol=0;
+			if (currentCol >= cols) {
+				currentCol = 0;
 				currentRow++;
 			}
 			return data;
 		}
-		
 	}
-	
-	
 
 	public void setRegion(int row, int col, Region r) {
 		Region old = this.regions[row][col];
@@ -152,15 +148,16 @@ public class RegionManager implements AnimalMapView {
 		}
 	}
 
-	//devuelve los animales dentro del campo visual de a que cumplen el filtro,
-	//buscando solo en las regiones dentro del rango de visión.
+	// devuelve los animales dentro del campo visual de a que cumplen el filtro,
+	// buscando solo en las regiones dentro del rango de visión.
 	@Override
 	public List<Animal> getAnimalsInRange(Animal a, Predicate<Animal> filter) {
 		List<Animal> result = new ArrayList<>();
 		double range = a.getSightRange();
 
-		//max y min para no salirnos del mapa
-		//restamos de la coordenada el rango y luego la dividimos por la altura para sacar el circulo de visión
+		// max y min para no salirnos del mapa
+		// restamos de la coordenada el rango y luego la dividimos por la altura para
+		// sacar el circulo de visión
 		int minRow = Math.max(0, (int) ((a.getPosition().getY() - range) / this.regionHeight));
 		int maxRow = Math.min(rows - 1, (int) ((a.getPosition().getY() + range) / this.regionHeight));
 		int minCol = Math.max(0, (int) ((a.getPosition().getX() - range) / this.regionWidth));

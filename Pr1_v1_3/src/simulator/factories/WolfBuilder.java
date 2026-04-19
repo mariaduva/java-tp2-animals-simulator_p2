@@ -19,12 +19,12 @@ public class WolfBuilder extends Builder<Animal> {
 			throw new IllegalArgumentException("selectionFactory no puede ser nula");
 		this.strategyFactory = strategyFactory;
 	}
-	
+
 	@Override
 	protected void fillInData(JSONObject o) {
-	    o.put("speed", "speed of the wolf (optional)");
-	    o.put("sight_range", "sight range of the wolf (optional)");
-	    o.put("initial_energy", "initial energy (optional)");
+		o.put("speed", "speed of the wolf (optional)");
+		o.put("sight_range", "sight range of the wolf (optional)");
+		o.put("initial_energy", "initial energy (optional)");
 	}
 
 	@Override

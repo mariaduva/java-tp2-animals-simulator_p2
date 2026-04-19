@@ -3,6 +3,7 @@ package simulator.view;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.swing.SwingUtilities;
 import javax.swing.table.AbstractTableModel;
 
 import simulator.control.Controller;
@@ -123,27 +124,37 @@ public class RegionsTableModel extends AbstractTableModel implements EcoSysObser
 
 	@Override
 	public void onRegister(double time, MapInfo map, List<AnimalInfo> animals) {
-		updateData(map);
+		SwingUtilities.invokeLater(() -> {
+			updateData(map);
+		});
 	}
 
 	@Override
 	public void onReset(double time, MapInfo map, List<AnimalInfo> animals) {
-		updateData(map);
+		SwingUtilities.invokeLater(() -> {
+			updateData(map);
+		});
 	}
 
 	@Override
 	public void onAnimalAdded(double time, MapInfo map, List<AnimalInfo> animals, AnimalInfo a) {
-		updateData(map);
+		SwingUtilities.invokeLater(() -> {
+			updateData(map);
+		});
 	}
 
 	@Override
 	public void onRegionSet(int row, int col, MapInfo map, RegionInfo r) {
-		updateData(map);
+		SwingUtilities.invokeLater(() -> {
+			updateData(map);
+		});
 	}
 
 	@Override
 	public void onAdvance(double time, MapInfo map, List<AnimalInfo> animals, double dt) {
-		updateData(map);
+		SwingUtilities.invokeLater(() -> {
+			updateData(map);
+		});
 	}
 
 }

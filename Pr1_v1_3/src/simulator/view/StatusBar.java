@@ -8,6 +8,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
+import javax.swing.SwingUtilities;
 
 import simulator.control.Controller;
 import simulator.model.AnimalInfo;
@@ -73,30 +74,37 @@ public class StatusBar extends JPanel implements EcoSysObserver {
 
 	@Override
 	public void onRegister(double time, MapInfo map, List<AnimalInfo> animals) {
-		updateTime(time);
-		updateAnimals(animals.size());
-		updateDimensions(map.getWidth(), map.getHeight(), map.getCols(), map.getRows());
-
+		SwingUtilities.invokeLater(() -> {
+			updateTime(time);
+			updateAnimals(animals.size());
+			updateDimensions(map.getWidth(), map.getHeight(), map.getCols(), map.getRows());
+		});
 	}
 
 	@Override
 	public void onReset(double time, MapInfo map, List<AnimalInfo> animals) {
-		updateTime(time);
-		updateAnimals(animals.size());
-		updateDimensions(map.getWidth(), map.getHeight(), map.getCols(), map.getRows());
+		SwingUtilities.invokeLater(() -> {
+			updateTime(time);
+			updateAnimals(animals.size());
+			updateDimensions(map.getWidth(), map.getHeight(), map.getCols(), map.getRows());
+		});
 
 	}
 
 	@Override
 	public void onAnimalAdded(double time, MapInfo map, List<AnimalInfo> animals, AnimalInfo a) {
-		updateTime(time);
-		updateAnimals(animals.size());
+		SwingUtilities.invokeLater(() -> {
+			updateTime(time);
+			updateAnimals(animals.size());
+		});
 	}
 
 	@Override
 	public void onAdvance(double time, MapInfo map, List<AnimalInfo> animals, double dt) {
-		updateTime(time);
-		updateAnimals(animals.size());
+		SwingUtilities.invokeLater(() -> {
+			updateTime(time);
+			updateAnimals(animals.size());
+		});
 	}
 
 	@Override

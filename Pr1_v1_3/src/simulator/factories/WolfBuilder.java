@@ -56,8 +56,8 @@ public class WolfBuilder extends Builder<Animal> {
 				double yMin = yRange.getDouble(0);
 				double yMax = yRange.getDouble(1);
 
-				double randomX = Utils.RAND.nextDouble(xMax - xMin);
-				double randomY = Utils.RAND.nextDouble(yMax - yMin);
+				double randomX = xMin + Utils.RAND.nextDouble(xMax - xMin);
+				double randomY = yMin + Utils.RAND.nextDouble(yMax - yMin);
 
 				pos = new Vector2D(randomX, randomY);
 			}

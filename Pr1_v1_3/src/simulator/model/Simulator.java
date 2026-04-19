@@ -153,11 +153,10 @@ public class Simulator implements JSONable, Observable<EcoSysObserver> {
 
 	@Override
 	public void addObserver(EcoSysObserver o) {
-		if (!observers.contains(o))
+		if (!observers.contains(o)) {
 			observers.add(o);
-
-		o.onRegister(this.time, this.rgnManager, new ArrayList<>(this.listAnimals));
-
+			o.onRegister(this.time, this.rgnManager, new ArrayList<>(this.listAnimals));
+		}
 	}
 
 	@Override

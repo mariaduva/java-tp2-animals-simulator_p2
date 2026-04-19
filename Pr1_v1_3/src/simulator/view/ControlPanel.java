@@ -33,7 +33,7 @@ class ControlPanel extends JPanel {
 
 	  private JToolBar toolaBar;  
 	  private JFileChooser fc;  
-	  private boolean stopped = false;
+	  private boolean stopped = true;
 	  private JButton quitButton;
 	  private JButton loadDataButton;
 	  private JButton newVisorButton;
@@ -71,9 +71,6 @@ class ControlPanel extends JPanel {
 	            try {
 	                File file = this.fc.getSelectedFile();
 	                JSONObject conf = new JSONObject(new JSONTokener(new FileInputStream(file)));
-	                
-	                this.ctrl.reset(conf.getInt("cols"), conf.getInt("rows"),
-	                		conf.getInt("width"), conf.getInt("height"));
 	                this.ctrl.loadData(conf);
 	            } catch (Exception ex) {
 	                ViewUtils.showErrorMsg(ex.getMessage());

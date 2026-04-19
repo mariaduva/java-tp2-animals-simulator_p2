@@ -74,7 +74,6 @@ public class MapWindow extends JFrame implements EcoSysObserver {
 	public void onAnimalAdded(double time, MapInfo map, List<AnimalInfo> animals, AnimalInfo a) {
 		SwingUtilities.invokeLater(() -> {
 			viewer.update(animals, time);
-			pack();
 		});
 	}
 

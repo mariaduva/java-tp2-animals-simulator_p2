@@ -40,7 +40,6 @@ public class Sheep extends Animal {
 	public void update(double dt) {
 		if (this.state == State.DEAD)
 			return;
-
 		switch (state) {
 		case NORMAL:
 			updateNormal(dt);

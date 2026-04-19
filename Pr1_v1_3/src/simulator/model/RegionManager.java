@@ -53,7 +53,7 @@ public class RegionManager implements AnimalMapView {
 	}
 
 	// Clase interna para el iterator
-	public class RegionIterator implements Iterator<MapInfo.RegionData> {
+	private class RegionIterator implements Iterator<MapInfo.RegionData> {
 		private int currentRow = 0;
 		private int currentCol = 0;
 

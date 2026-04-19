@@ -89,7 +89,7 @@ public class RegionsTableModel extends AbstractTableModel implements EcoSysObser
 	@Override
 	public Class<?> getColumnClass(int columnIndex) {
 		// las primeras 3 son descriptivas, el resto son contadores numericos
-		if (columnIndex < 3)
+		if (columnIndex == 2)
 			return String.class;
 		return Integer.class;
 	}

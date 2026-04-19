@@ -167,8 +167,12 @@ public class Main {
 	private static void parseTimeOption(CommandLine line) throws ParseException {
 		String t = line.getOptionValue("t", DEFAULT_TIME.toString());
 		try {
-			time = Double.parseDouble(t);
-			assert (time >= 0);
+			if (mode == ExecMode.BATCH && t == null) 
+				time = DEFAULT_TIME;
+			else {
+				time = Double.parseDouble(t);
+				assert (time >= 0);
+			}			
 		} catch (Exception e) {
 			throw new ParseException("Invalid value for time: " + t);
 		}
@@ -189,8 +193,14 @@ public class Main {
 	private static void parseDeltaTimeOption(CommandLine line) throws ParseException {
 		String dt = line.getOptionValue("dt", DEFAULT_DELTA_TIME.toString());
 		try {
-			deltaTime = Double.parseDouble(dt);
-			assert (deltaTime > 0);
+			if (mode == ExecMode.BATCH && dt == null) 
+				deltaTime = DEFAULT_DELTA_TIME;
+			else {
+				deltaTime = Double.parseDouble(dt);
+				assert (deltaTime > 0);
+			}
+			
+			
 		} catch (Exception e) {
 			throw new ParseException("Invalid value for delta time: " + dt);
 		}

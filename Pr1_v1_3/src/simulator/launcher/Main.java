@@ -83,12 +83,13 @@ public class Main {
 		try {
 			CommandLine line = parser.parse(cmdLineOptions, args);
 			parseHelpOption(line, cmdLineOptions);
+			parseExecutionModeOption(line);
 			parseInFileOption(line);
 			parseTimeOption(line);
 			parseDeltaTimeOption(line);
 			parseOutFileOption(line);
 			parseSimpleViewerOption(line);
-			parseExecutionModeOption(line);
+
 
 			String[] remaining = line.getArgs();
 			if (remaining.length > 0) {

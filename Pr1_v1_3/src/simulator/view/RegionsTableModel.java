@@ -24,13 +24,25 @@ public class RegionsTableModel extends AbstractTableModel implements EcoSysObser
 		final int row;
 		final int col;
 		final String regionDesc;
-		final RegionInfo r;
+		final List<Integer> diets;
 
 		RegionData(int row, int col, RegionInfo r) {
 			this.row = row;
 			this.col = col;
 			this.regionDesc = r.toString();
-			this.r = r;
+		
+			this.diets= new ArrayList<>();
+			for(int i = 0; i<Diet.values().length;i++) {
+				this.diets.add(0);
+			}
+			
+			
+			for(AnimalInfo a: r.getAnimalsInfo()) {
+				int dietIndex=a.getDiet().ordinal();
+				int currentCount=this.diets.get(dietIndex);
+				this.diets.set(dietIndex, currentCount+1);
+			
+			}
 		}
 	}
 
@@ -67,7 +79,7 @@ public class RegionsTableModel extends AbstractTableModel implements EcoSysObser
 		default:
 
 			Diet diet = diets.get(columnIndex - 3);
-			return countAnimalsByDiet(rd, diet);
+			return rd.diets.get(diet.ordinal());
 		}
 	}
 
@@ -94,18 +106,6 @@ public class RegionsTableModel extends AbstractTableModel implements EcoSysObser
 		return Integer.class;
 	}
 
-	private int countAnimalsByDiet(RegionData rd, Diet diet) {
-		int count = 0;
-		if (rd.r != null) {
-			// accedemos a la lista de animales de la region de forma generica
-			for (AnimalInfo a : rd.r.getAnimalsInfo()) {
-				if (a.getDiet() == diet) {
-					count++;
-				}
-			}
-		}
-		return count;
-	}
 
 	private void updateData(MapInfo map) {
 		regionDataList.clear();

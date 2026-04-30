@@ -145,7 +145,7 @@ class ControlPanel extends JPanel {
 		this.timeField.setToolTipText("Real time (seconds) correspondin to a step");  
 		this.toolaBar.add(timeField);
 		this.toolaBar.addSeparator();
-	    
+		
 		//Delay
 		JLabel delayLb = new JLabel("Delay:");
 		this.toolaBar.add(delayLb);
@@ -154,6 +154,7 @@ class ControlPanel extends JPanel {
 		this.spinnerDelay.setMaximumSize(new Dimension(100, 50));
 		this.spinnerDelay.setToolTipText("Simulation delay to run: 0-1000");  
 		this.toolaBar.add(spinnerDelay);
+		this.toolaBar.addSeparator();  
 	    
 		// Quit Button  
 		this.toolaBar.add(Box.createGlue());

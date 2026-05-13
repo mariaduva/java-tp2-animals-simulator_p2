@@ -77,7 +77,6 @@ public class RegionsTableModel extends AbstractTableModel implements EcoSysObser
 		case 2:
 			return rd.regionDesc;
 		default:
-
 			Diet diet = diets.get(columnIndex - 3);
 			return rd.diets.get(diet.ordinal());
 		}

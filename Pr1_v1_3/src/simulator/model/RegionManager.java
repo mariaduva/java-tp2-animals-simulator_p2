@@ -43,7 +43,6 @@ public class RegionManager implements AnimalMapView {
 				this.regions[i][j] = new DefaultRegion();
 			}
 		}
-
 		this.animalRegion = new HashMap<>();
 	}
 

@@ -73,7 +73,6 @@ public class Simulator implements JSONable, Observable<EcoSysObserver> {
 		List<AnimalInfo> animals = new ArrayList<>(this.listAnimals);
 		for (EcoSysObserver o : observers)
 			o.onAnimalAdded(this.time, this.rgnManager, animals, newAnimal);
-
 	}
 
 	public MapInfo getMapInfo() {

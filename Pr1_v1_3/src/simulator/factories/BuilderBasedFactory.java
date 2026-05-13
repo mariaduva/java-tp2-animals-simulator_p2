@@ -37,6 +37,7 @@ public class BuilderBasedFactory<T> implements Factory<T> {
 
 		String type = info.getString("type");
 
+		// obtiene el builder gracias a la clave asociada en el hash map
 		Builder<T> builder = this.builders.get(type);
 
 		if (builder != null) {

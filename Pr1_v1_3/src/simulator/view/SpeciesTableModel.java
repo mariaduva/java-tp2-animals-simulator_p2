@@ -54,7 +54,6 @@ class SpeciesTableModel extends AbstractTableModel implements EcoSysObserver {
     public void onAdvance(double time, MapInfo map, List<AnimalInfo> animals, double dt) {
         SwingUtilities.invokeLater(() -> {
             updateData(animals);
-            fireTableDataChanged();
         });
     }
 
@@ -62,7 +61,6 @@ class SpeciesTableModel extends AbstractTableModel implements EcoSysObserver {
     public void onRegister(double time, MapInfo map, List<AnimalInfo> animals) {
         SwingUtilities.invokeLater(() -> {
             updateData(animals);
-            fireTableDataChanged();
         });
     }
 
@@ -79,7 +77,6 @@ class SpeciesTableModel extends AbstractTableModel implements EcoSysObserver {
     public void onAnimalAdded(double time, MapInfo map, List<AnimalInfo> animals, AnimalInfo a) {
         SwingUtilities.invokeLater(() -> {
             updateData(animals);
-            fireTableDataChanged();
         });
     }
 
@@ -103,5 +100,7 @@ class SpeciesTableModel extends AbstractTableModel implements EcoSysObserver {
             species.add(entry.getKey());
             data.add(entry.getValue());
         }
+        
+        fireTableDataChanged();
     }
 }

@@ -26,8 +26,7 @@ public class Controller {
 	}
 
 	public void loadData(JSONObject data) {
-		// Reseteo el simulador con las dimensiones del JSON
-
+		// reseteo el simulador con las dimensiones del JSON
 		int width = data.getInt("width");
 		int height = data.getInt("height");
 		int cols = data.getInt("cols");
@@ -41,7 +40,6 @@ public class Controller {
 		}
 
 		// cargar animales
-
 		JSONArray animalsArray = data.getJSONArray("animals");
 
 		for (int i = 0; i < animalsArray.length(); i++) {
@@ -103,15 +101,15 @@ public class Controller {
 	}
 
 	public void advance(double dt) {
-		sim.advance(dt);
+		this.sim.advance(dt);
 	}
 
 	public void addObserver(EcoSysObserver o) {
-		sim.addObserver(o);
+		this.sim.addObserver(o);
 	}
 
 	public void removeObserver(EcoSysObserver o) {
-		sim.removeObserver(o);
+		this.sim.removeObserver(o);
 	}
 
 	public void setRegions(JSONObject rs) {

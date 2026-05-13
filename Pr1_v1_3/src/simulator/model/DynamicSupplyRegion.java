@@ -19,7 +19,6 @@ public class DynamicSupplyRegion extends Region {
 	}
 
 	@Override
-
 	public double getFood(AnimalInfo a, double dt) {
 		if (a.getDiet() == Diet.CARNIVORE) {
 			return 0.0;
